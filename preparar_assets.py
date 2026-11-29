@@ -288,25 +288,32 @@ def sprite_casa():
 
 
 def pescados():
+    """Una sola imagen con los dos pescados lado a lado (izquierda = bueno, derecha = quemado).
+    Se corta por la franja vertical vacía MÁS ANCHA entre ambos, así las volutas de humo que
+    Gemini dibuja sobre el pescado quemado quedan dentro de su mitad y no cuentan como piezas aparte."""
     nombres = ["pescado_bueno", "pescado_quemado"]
     if buscar("Decor", "pescados"):
-        # Una sola imagen con los dos pescados: izquierda = bueno, derecha = quemado
         rgba, verde = a_rgba(Image.open(buscar("Decor", "pescados")).convert("RGB"))
-        rgba = limpiar_alfa(rgba, verde)
-        solido = np.array(rgba)[..., 3] > 0
-        lab, n = ndi.label(ndi.binary_dilation(solido, iterations=5))
-        if n != 2:
-            print(f"  (salto pescados: esperaba 2 sprites y encontré {n}; revisa que estén separados)")
-            return
+        rgba = limpiar_alfa(rgba, verde, fraccion=0.0005)
         arr = np.array(rgba)
-        piezas = sorted(((sl[1].start, i, sl) for i, sl in enumerate(ndi.find_objects(lab), 1)))
+        con_contenido = (arr[..., 3] > 0).any(axis=0)
+        ancho_img = arr.shape[1]
+        # tramos(es_hueco) devuelve los tramos donde es_hueco es False; si le paso "con_contenido",
+        # devuelve los tramos VACÍOS. Me quedo solo con los interiores (no los bordes de la imagen).
+        vacios = [(a, b) for a, b in tramos(con_contenido) if a > 0 and b < ancho_img]
+        if not vacios:
+            print("  (salto pescados: no encontré espacio vacío entre los dos pescados)")
+            return
+        a, b = max(vacios, key=lambda t: t[1] - t[0])   # el vacío más ancho separa los dos pescados
+        corte = (a + b) // 2
         recs = []
-        for _, i, sl in piezas:
-            sub = arr[sl].copy()
-            sub[..., 3] = np.where((lab[sl] == i) & (sub[..., 3] > 0), 255, 0)
-            recs.append(recorte_contenido(Image.fromarray(sub, "RGBA")))
+        for x0, x1 in ((0, corte), (corte, arr.shape[1])):
+            rec = recorte_contenido(Image.fromarray(arr[:, x0:x1].copy(), "RGBA"))
+            if rec is None:
+                print("  (salto pescados: una mitad quedó vacía)")
+                return
+            recs.append(rec)
     else:
-        # Alternativa: dos archivos separados
         recs = [recorte_de_archivo("Decor", n) for n in nombres]
         if any(r is None for r in recs):
             return
