@@ -473,7 +473,7 @@ namespace Peakingu.EditorTools
             }
 
             var dangerSprite = AssetDatabase.LoadAssetAtPath<Sprite>(DANGER_SPRITE_PATH);
-            if (dangerSprite != null)
+            if (false && dangerSprite != null) // alertas fijas desactivadas (sin propósito)
             {
                 var container = new GameObject("Indicators_Container");
                 Vector3[] indPos =
