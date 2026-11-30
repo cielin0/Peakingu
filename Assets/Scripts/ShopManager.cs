@@ -306,6 +306,7 @@ namespace Peakingu
             if (GameManager.Instance == null || GameManager.Instance.CurrentCoins < cost)
             {
                 PlayAudio(purchaseFailedSfx);
+                if (currentMerchant != null) currentMerchant.TriggerGrumpy();
                 Debug.LogWarning($"[ShopManager] Monedas insuficientes para {type}. Requiere {cost}, tiene {GameManager.Instance?.CurrentCoins ?? 0}.");
                 return false;
             }
