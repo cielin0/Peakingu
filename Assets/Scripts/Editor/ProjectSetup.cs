@@ -850,7 +850,8 @@ namespace Peakingu.Editor
             }
             AssetDatabase.Refresh();
 
-            var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+            var font = Peakingu.EditorTools.PixelFontSetup.GetBodyFont();
+            var titleFont = Peakingu.EditorTools.PixelFontSetup.GetTitleFont();
             var buttonSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Button_Menu.png");
             if (buttonSprite == null) buttonSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Button_Bg.png");
             var panelSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Panel_Bg.png");
@@ -918,7 +919,7 @@ namespace Peakingu.Editor
             else
             {
                 var tmpLogo = logoObj.AddComponent<TextMeshProUGUI>();
-                if (font != null) tmpLogo.font = font;
+                if (titleFont != null) tmpLogo.font = titleFont;
                 tmpLogo.text = "Peakingu";
                 tmpLogo.fontSize = 100f;
                 tmpLogo.fontStyle = FontStyles.Bold;
@@ -956,7 +957,7 @@ namespace Peakingu.Editor
             Button btnSettings = CreateMenuButton(mainPanel.transform, "Btn_Configuracion", "CONFIGURACIÓN", buttonSprite, font, 360f, 68f, 26f);
             UnityEditor.Events.UnityEventTools.AddPersistentListener(btnSettings.onClick, menuManager.OnSettingsClicked);
 
-            // 8. Panel Modal de Controles (Centrado en el cuadrado y con colores de alto contraste)
+            // 8. Panel Modal de Controles (Dos columnas ordenadas con keycaps pixel-art)
             GameObject controlsPanel = new GameObject("Controls_Panel");
             controlsPanel.transform.SetParent(canvasMenu.transform, false);
             var rtCtrl = controlsPanel.AddComponent<RectTransform>();
@@ -964,12 +965,12 @@ namespace Peakingu.Editor
             rtCtrl.anchorMax = new Vector2(0.5f, 0.5f);
             rtCtrl.pivot = new Vector2(0.5f, 0.5f);
             rtCtrl.anchoredPosition = Vector2.zero;
-            rtCtrl.sizeDelta = new Vector2(760f, 580f);
+            rtCtrl.sizeDelta = new Vector2(840f, 620f);
 
             var imgCtrl = controlsPanel.AddComponent<Image>();
             imgCtrl.sprite = panelSprite;
             imgCtrl.type = Image.Type.Sliced;
-            imgCtrl.color = new Color(0.9f, 0.95f, 1f, 0.98f);
+            imgCtrl.color = new Color(0.92f, 0.96f, 1f, 0.98f);
 
             GameObject ctrlTitleObj = new GameObject("Title_Controles");
             ctrlTitleObj.transform.SetParent(controlsPanel.transform, false);
@@ -977,45 +978,55 @@ namespace Peakingu.Editor
             rtCtrlTitle.anchorMin = new Vector2(0.5f, 1f);
             rtCtrlTitle.anchorMax = new Vector2(0.5f, 1f);
             rtCtrlTitle.pivot = new Vector2(0.5f, 1f);
-            rtCtrlTitle.anchoredPosition = new Vector2(0f, -30f);
-            rtCtrlTitle.sizeDelta = new Vector2(600f, 60f);
+            rtCtrlTitle.anchoredPosition = new Vector2(0f, -34f);
+            rtCtrlTitle.sizeDelta = new Vector2(720f, 52f);
 
             var tmpCtrlTitle = ctrlTitleObj.AddComponent<TextMeshProUGUI>();
-            if (font != null) tmpCtrlTitle.font = font;
+            if (titleFont != null) tmpCtrlTitle.font = titleFont;
             tmpCtrlTitle.text = "CONTROLES";
-            tmpCtrlTitle.fontSize = 42f;
-            tmpCtrlTitle.fontStyle = FontStyles.Bold;
-            tmpCtrlTitle.color = new Color(0.35f, 0.95f, 1f); // Celeste brillante
+            tmpCtrlTitle.fontSize = 32f;
+            tmpCtrlTitle.color = new Color(0.36f, 0.88f, 0.90f); // #5CE1E6
             tmpCtrlTitle.alignment = TextAlignmentOptions.Center;
 
-            GameObject ctrlContentObj = new GameObject("Content_Controles");
-            ctrlContentObj.transform.SetParent(controlsPanel.transform, false);
-            var rtCtrlContent = ctrlContentObj.AddComponent<RectTransform>();
-            rtCtrlContent.anchorMin = new Vector2(0.5f, 0.5f);
-            rtCtrlContent.anchorMax = new Vector2(0.5f, 0.5f);
-            rtCtrlContent.pivot = new Vector2(0.5f, 0.5f);
-            rtCtrlContent.anchoredPosition = new Vector2(0f, 15f); // Centrado exacto en el cuadrado
-            rtCtrlContent.sizeDelta = new Vector2(680f, 360f);
+            CreateTitleSeparator(controlsPanel.transform, 720f, -96f);
 
-            var tmpCtrlContent = ctrlContentObj.AddComponent<TextMeshProUGUI>();
-            if (font != null) tmpCtrlContent.font = font;
-            tmpCtrlContent.text = "<b><color=#5ce1e6>W, A, S, D / Flechas:</color></b>  <color=#ffffff>Moverse horizontalmente</color>\n\n" +
-                                  "<b><color=#5ce1e6>Espacio:</color></b>  <color=#ffffff>Saltar plataformas (Doble salto con Jet-Boots)</color>\n\n" +
-                                  "<b><color=#5ce1e6>F:</color></b>  <color=#ffffff>Impulso Dash horizontal</color>\n\n" +
-                                  "<b><color=#5ce1e6>R:</color></b>  <color=#ffffff>Mano con Gancho Cyborg</color>\n\n" +
-                                  "<b><color=#5ce1e6>E:</color></b>  <color=#ffffff>Interactuar con Mercader / Tienda</color>\n\n" +
-                                  "<b><color=#5ce1e6>ESC:</color></b>  <color=#ffffff>Menú de Pausa / Configuración</color>";
-            tmpCtrlContent.fontSize = 23f;
-            tmpCtrlContent.lineSpacing = 12f;
-            tmpCtrlContent.color = Color.white; // Blanco brillante de alto contraste
-            tmpCtrlContent.alignment = TextAlignmentOptions.Center; // Centrado en el cuadrado
+            GameObject ctrlListObj = new GameObject("Controls_List");
+            ctrlListObj.transform.SetParent(controlsPanel.transform, false);
+            var rtCtrlList = ctrlListObj.AddComponent<RectTransform>();
+            rtCtrlList.anchorMin = new Vector2(0f, 0f);
+            rtCtrlList.anchorMax = new Vector2(1f, 1f);
+            rtCtrlList.offsetMin = new Vector2(48f, 110f);
+            rtCtrlList.offsetMax = new Vector2(-48f, -114f);
 
-            Button btnBackCtrl = CreateMenuButton(controlsPanel.transform, "Btn_Volver_Controles", "VOLVER", buttonSprite, font, 240f, 56f, 24f);
+            var ctrlVLayout = ctrlListObj.AddComponent<VerticalLayoutGroup>();
+            ctrlVLayout.spacing = 14f;
+            ctrlVLayout.childAlignment = TextAnchor.MiddleCenter;
+            ctrlVLayout.childControlWidth = true;
+            ctrlVLayout.childControlHeight = true;
+            ctrlVLayout.childForceExpandWidth = true;
+            ctrlVLayout.childForceExpandHeight = true;
+
+            (string key, string desc)[] controlRows = new[]
+            {
+                ("W A S D / Flechas", "Moverse"),
+                ("Espacio", "Saltar (doble salto con Jet-Boots)"),
+                ("F", "Dash"),
+                ("R", "Mano con Gancho"),
+                ("E", "Mercader / Tienda"),
+                ("ESC", "Pausa / Configuración")
+            };
+
+            for (int i = 0; i < controlRows.Length; i++)
+            {
+                CreateControlRow(ctrlListObj.transform, i + 1, controlRows[i].key, controlRows[i].desc, buttonSprite, font);
+            }
+
+            Button btnBackCtrl = CreateMenuButton(controlsPanel.transform, "Btn_Volver_Controles", "VOLVER", buttonSprite, font, 250f, 58f, 26f);
             var rtBackCtrl = btnBackCtrl.GetComponent<RectTransform>();
             rtBackCtrl.anchorMin = new Vector2(0.5f, 0f);
             rtBackCtrl.anchorMax = new Vector2(0.5f, 0f);
             rtBackCtrl.pivot = new Vector2(0.5f, 0f);
-            rtBackCtrl.anchoredPosition = new Vector2(0f, 25f);
+            rtBackCtrl.anchoredPosition = new Vector2(0f, 28f);
             UnityEditor.Events.UnityEventTools.AddPersistentListener(btnBackCtrl.onClick, menuManager.OnBackToMainMenuClicked);
 
             controlsPanel.SetActive(false);
@@ -1028,12 +1039,12 @@ namespace Peakingu.Editor
             rtSet.anchorMax = new Vector2(0.5f, 0.5f);
             rtSet.pivot = new Vector2(0.5f, 0.5f);
             rtSet.anchoredPosition = Vector2.zero;
-            rtSet.sizeDelta = new Vector2(700f, 480f);
+            rtSet.sizeDelta = new Vector2(720f, 480f);
 
             var imgSet = settingsPanel.AddComponent<Image>();
             imgSet.sprite = panelSprite;
             imgSet.type = Image.Type.Sliced;
-            imgSet.color = new Color(0.9f, 0.95f, 1f, 0.98f);
+            imgSet.color = new Color(0.92f, 0.96f, 1f, 0.98f);
 
             GameObject setTitleObj = new GameObject("Title_Configuracion");
             setTitleObj.transform.SetParent(settingsPanel.transform, false);
@@ -1041,16 +1052,17 @@ namespace Peakingu.Editor
             rtSetTitle.anchorMin = new Vector2(0.5f, 1f);
             rtSetTitle.anchorMax = new Vector2(0.5f, 1f);
             rtSetTitle.pivot = new Vector2(0.5f, 1f);
-            rtSetTitle.anchoredPosition = new Vector2(0f, -25f);
-            rtSetTitle.sizeDelta = new Vector2(600f, 60f);
+            rtSetTitle.anchoredPosition = new Vector2(0f, -34f);
+            rtSetTitle.sizeDelta = new Vector2(620f, 52f);
 
             var tmpSetTitle = setTitleObj.AddComponent<TextMeshProUGUI>();
-            if (font != null) tmpSetTitle.font = font;
+            if (titleFont != null) tmpSetTitle.font = titleFont;
             tmpSetTitle.text = "CONFIGURACIÓN";
-            tmpSetTitle.fontSize = 42f;
-            tmpSetTitle.fontStyle = FontStyles.Bold;
-            tmpSetTitle.color = new Color(0.35f, 0.95f, 1f);
+            tmpSetTitle.fontSize = 30f;
+            tmpSetTitle.color = new Color(0.36f, 0.88f, 0.90f); // #5CE1E6
             tmpSetTitle.alignment = TextAlignmentOptions.Center;
+
+            CreateTitleSeparator(settingsPanel.transform, 600f, -96f);
 
             // Etiqueta Volumen
             GameObject volLabelObj = new GameObject("Label_Volumen");
@@ -1209,9 +1221,9 @@ namespace Peakingu.Editor
             var btn = btnObj.AddComponent<Button>();
             var colors = btn.colors;
             colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(0.85f, 0.95f, 1f);
-            colors.pressedColor = new Color(0.6f, 0.85f, 1f);
-            colors.selectedColor = Color.white;
+            colors.highlightedColor = new Color(0.84f, 0.95f, 1f); // #D6F3FF
+            colors.pressedColor = new Color(0.60f, 0.86f, 1f);     // #99DBFF
+            colors.selectedColor = new Color(0.91f, 0.97f, 1f);    // #E8F8FF
             btn.colors = colors;
 
             GameObject textObj = new GameObject("Text");
@@ -1219,18 +1231,101 @@ namespace Peakingu.Editor
             var rtText = textObj.AddComponent<RectTransform>();
             rtText.anchorMin = Vector2.zero;
             rtText.anchorMax = Vector2.one;
-            rtText.offsetMin = Vector2.zero;
-            rtText.offsetMax = Vector2.zero;
+            rtText.offsetMin = new Vector2(12f, 4f);
+            rtText.offsetMax = new Vector2(-12f, -4f);
 
             var tmp = textObj.AddComponent<TextMeshProUGUI>();
             if (font != null) tmp.font = font;
             tmp.text = buttonText;
             tmp.fontSize = fontSize;
             tmp.fontStyle = FontStyles.Bold;
-            tmp.color = new Color(0.05f, 0.15f, 0.3f); // Azul marino profundo
+            tmp.color = new Color(0.05f, 0.15f, 0.30f); // #0D264D Azul marino profundo
             tmp.alignment = TextAlignmentOptions.Center;
 
+            var shadow = textObj.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0.75f, 0.94f, 1f, 0.65f);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
+
             return btn;
+        }
+
+        private static void CreateTitleSeparator(Transform parent, float width, float topOffsetY)
+        {
+            GameObject sepObj = new GameObject("Separator_Title");
+            sepObj.transform.SetParent(parent, false);
+            var rt = sepObj.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 1f);
+            rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(0f, topOffsetY);
+            rt.sizeDelta = new Vector2(width, 3f);
+
+            var img = sepObj.AddComponent<Image>();
+            img.color = new Color(0.36f, 0.88f, 0.90f, 0.65f); // #5CE1E6
+        }
+
+        private static void CreateControlRow(Transform parent, int index, string keyLabel, string description, Sprite keycapSprite, TMP_FontAsset font)
+        {
+            GameObject rowObj = new GameObject($"ControlRow_{index}");
+            rowObj.transform.SetParent(parent, false);
+
+            var rowLayout = rowObj.AddComponent<HorizontalLayoutGroup>();
+            rowLayout.spacing = 24f;
+            rowLayout.childAlignment = TextAnchor.MiddleCenter;
+            rowLayout.childControlWidth = true;
+            rowLayout.childControlHeight = true;
+            rowLayout.childForceExpandWidth = false;
+            rowLayout.childForceExpandHeight = false;
+
+            // Columna izquierda: Keycap estilo pixel
+            GameObject keycapObj = new GameObject("Keycap");
+            keycapObj.transform.SetParent(rowObj.transform, false);
+            var leKey = keycapObj.AddComponent<LayoutElement>();
+            leKey.preferredWidth = 240f;
+            leKey.minWidth = 240f;
+            leKey.preferredHeight = 46f;
+
+            var imgKey = keycapObj.AddComponent<Image>();
+            if (keycapSprite != null)
+            {
+                imgKey.sprite = keycapSprite;
+                imgKey.type = Image.Type.Sliced;
+            }
+            imgKey.color = new Color(0.07f, 0.20f, 0.36f, 0.96f); // #13345C
+
+            var outline = keycapObj.AddComponent<Outline>();
+            outline.effectColor = new Color(0.36f, 0.88f, 0.90f, 0.9f); // #5CE1E6
+            outline.effectDistance = new Vector2(2f, -2f);
+
+            GameObject keyTextObj = new GameObject("Key_Text");
+            keyTextObj.transform.SetParent(keycapObj.transform, false);
+            var rtKeyText = keyTextObj.AddComponent<RectTransform>();
+            rtKeyText.anchorMin = Vector2.zero;
+            rtKeyText.anchorMax = Vector2.one;
+            rtKeyText.offsetMin = new Vector2(8f, 2f);
+            rtKeyText.offsetMax = new Vector2(-8f, -2f);
+
+            var tmpKey = keyTextObj.AddComponent<TextMeshProUGUI>();
+            if (font != null) tmpKey.font = font;
+            tmpKey.text = keyLabel;
+            tmpKey.fontSize = 21f;
+            tmpKey.fontStyle = FontStyles.Bold;
+            tmpKey.color = new Color(0.36f, 0.88f, 0.90f); // #5CE1E6
+            tmpKey.alignment = TextAlignmentOptions.Center;
+
+            // Columna derecha: Descripción alineada a la derecha
+            GameObject descObj = new GameObject("Description_Text");
+            descObj.transform.SetParent(rowObj.transform, false);
+            var leDesc = descObj.AddComponent<LayoutElement>();
+            leDesc.flexibleWidth = 1f;
+            leDesc.preferredHeight = 46f;
+
+            var tmpDesc = descObj.AddComponent<TextMeshProUGUI>();
+            if (font != null) tmpDesc.font = font;
+            tmpDesc.text = description;
+            tmpDesc.fontSize = 24f;
+            tmpDesc.color = new Color(0.95f, 0.98f, 1f); // #F2FAFF
+            tmpDesc.alignment = TextAlignmentOptions.MidlineRight;
         }
 
         [MenuItem("Tools/Peakingu/12. Ejecutar Configuracion Completa de Peakingu")]
@@ -1255,7 +1350,8 @@ namespace Peakingu.Editor
         {
             var scene = EditorSceneManager.OpenScene("Assets/Scenes/Nivel1.unity", OpenSceneMode.Single);
 
-            var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+            var font = Peakingu.EditorTools.PixelFontSetup.GetBodyFont();
+            var titleFont = Peakingu.EditorTools.PixelFontSetup.GetTitleFont();
             var buttonBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Button_Bg.png");
             var panelBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Panel_Bg.png");
 

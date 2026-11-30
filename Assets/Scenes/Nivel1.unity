@@ -303,8 +303,8 @@ MonoBehaviour:
 
     <size=18><color=#b0c8dc>Reduce el derrape en superficies heladas otorgando frenado preciso.</color></size>'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1183,8 +1183,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'CERRAR TIENDA [ESC]'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1941,8 +1941,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 25 Monedas
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2908,8 +2908,8 @@ MonoBehaviour:
 
     <size=18><color=#b0c8dc>Incrementa la altura del salto y otorga Doble Salto en el aire.</color></size>'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3204,8 +3204,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<b>M\xF3dulo de Dash Mejorado (Hidrodash)</b>\n<size=18><color=#b0c8dc>Acorta el tiempo de cooldown a 0.5s y aumenta la distancia del dash.</color></size>"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3477,7 +3477,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 1.1328125, y: 1.5703125}
     newSize: {x: 0.71875, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -3762,8 +3762,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Monedas: 0'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3904,6 +3904,7 @@ GameObject:
   m_Component:
   - component: {fileID: 992837102}
   - component: {fileID: 992837103}
+  - component: {fileID: 992837104}
   m_Layer: 0
   m_Name: Background_Mountains
   m_TagString: Untagged
@@ -3920,8 +3921,8 @@ Transform:
   m_GameObject: {fileID: 992837101}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18, y: 8.5, z: 5}
-  m_LocalScale: {x: 2.2, y: 2.2, z: 1}
+  m_LocalPosition: {x: 3.5, y: -0.3, z: 5}
+  m_LocalScale: {x: 1.35, y: 1.35, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3986,6 +3987,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &992837104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992837101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7654227d8b04d248b383a9163aa9e60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Peakingu.ParallaxBackground
+  cameraTransform: {fileID: 0}
+  parallaxFactorX: 0.55
+  parallaxFactorY: 0.85
 --- !u!1 &996513648
 GameObject:
   m_ObjectHideFlags: 0
@@ -8387,8 +8403,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 20 Monedas
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8648,8 +8664,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 30 Monedas
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9096,8 +9112,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: TIENDA DEL MERCADER CYBORG
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cca5a845b1c3c564aae8f30aaf20951f, type: 2}
+  m_sharedMaterial: {fileID: 3469460644557735726, guid: cca5a845b1c3c564aae8f30aaf20951f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9295,8 +9311,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<b>Mano con Gancho Cyborg</b>\n<size=18><color=#b0c8dc>Permite anclarse y escalar abismos con gancho mec\xE1nico.</color></size>"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10272,8 +10288,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 15 Monedas
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11358,8 +11374,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Presiona [E]'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
+  m_sharedMaterial: {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11456,7 +11472,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -1135649352600913881, guid: 8b426e2696c6d5a43bd894994e4f59aa, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

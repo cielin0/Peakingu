@@ -70,9 +70,14 @@ namespace Peakingu
         public bool HasAntiSlipGloves => hasAntiSlipGloves;
         public bool HasHydrodash => hasHydrodash;
 
+        [Header("Gancho (Swinging)")]
+        [Tooltip("Fuerza horizontal aplicada al columpiarse con el gancho.")]
+        [SerializeField] private float grappleSwingForce = 28f;
+
         // Referencias internas
         private Rigidbody2D rb;
         private BoxCollider2D boxCollider;
+        private GrappleController grappleController;
 
         // Valores base de configuración (para restaurar y escalar con mejoras)
         private float defaultMoveSpeed;
@@ -101,6 +106,7 @@ namespace Peakingu
 
         // Variables de Dash
         private bool isDashing;
+        private bool wasGrappleJump = false;
 
         // Variables de audio (estado previo para detectar cambios)
         private bool wasGroundedLastFrame = false;
@@ -120,6 +126,7 @@ namespace Peakingu
         {
             rb = GetComponent<Rigidbody2D>();
             boxCollider = GetComponent<BoxCollider2D>();
+            grappleController = GetComponent<GrappleController>();
             if (rb != null)
             {
                 defaultGravityScale = rb.gravityScale;
@@ -247,6 +254,15 @@ namespace Peakingu
                 return;
             }
 
+            if (grappleController != null && grappleController.IsGrappling && !isGrounded)
+            {
+                if (Mathf.Abs(horizontalInput) > 0.05f)
+                {
+                    rb.AddForce(new Vector2(horizontalInput * grappleSwingForce, 0f), ForceMode2D.Force);
+                }
+                return;
+            }
+
             ApplyHorizontalMovement();
             ApplyJumpPhysics();
         }
@@ -339,7 +355,10 @@ namespace Peakingu
                     }
                 }
 
-                if (jumpPressedThisFrame)
+                bool grappleActiveOrJustReleased = grappleController != null &&
+                    (grappleController.IsGrappling || grappleController.JustReleasedWithJumpThisFrame);
+
+                if (jumpPressedThisFrame && !grappleActiveOrJustReleased)
                 {
                     // Comprobación de Doble Salto con Jet-Boots en el aire
                     if (!isGrounded && coyoteTimeCounter <= 0f && hasJetBoots && canDoubleJump)
@@ -347,6 +366,7 @@ namespace Peakingu
                         // Impulso ascendente enérgico para el doble salto
                         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * 1.05f);
                         canDoubleJump = false;
+                        wasGrappleJump = false;
                         jumpBufferCounter = 0f;
                         NotifyJumpAudio();
                     }
@@ -356,8 +376,8 @@ namespace Peakingu
                     }
                 }
 
-                // Salto de altura variable: soltar el botón corta velocidad ascendente
-                if (jumpReleasedThisFrame && rb.linearVelocity.y > 0f)
+                // Salto de altura variable: soltar el botón corta velocidad ascendente (no cortar impulso de gancho)
+                if (jumpReleasedThisFrame && rb.linearVelocity.y > 0f && !wasGrappleJump)
                 {
                     rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
                     coyoteTimeCounter = 0f;
@@ -418,6 +438,7 @@ namespace Peakingu
             {
                 coyoteTimeCounter = coyoteTime;
                 canDoubleJump = true;
+                wasGrappleJump = false;
             }
         }
 
@@ -460,6 +481,7 @@ namespace Peakingu
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 isJumping = false;
+                wasGrappleJump = false;
                 NotifyJumpAudio();
             }
 
@@ -500,6 +522,24 @@ namespace Peakingu
                     transform.localScale = scale;
                 }
             }
+        }
+
+        public void CancelDash()
+        {
+            if (!isDashing) return;
+            isDashing = false;
+            if (rb != null)
+            {
+                rb.gravityScale = defaultGravityScale;
+            }
+        }
+
+        public void NotifyGrappleJumpRelease()
+        {
+            wasGrappleJump = true;
+            canDoubleJump = true;
+            coyoteTimeCounter = 0f;
+            jumpBufferCounter = 0f;
         }
 
         public void SetMovementLocked(bool locked)

@@ -27,12 +27,14 @@ namespace Peakingu.EditorTools
 
         public static void BuildHUDWithPauseGameOverVictory()
         {
-            var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+            var font = PixelFontSetup.GetBodyFont();
+            var titleFont = PixelFontSetup.GetTitleFont();
             var heartFull = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Heart_Full.png");
             var heartEmpty = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Heart_Empty.png");
             var coinSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Coin.png");
             var heightSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Height_Icon.png");
-            var buttonBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Button_Bg.png");
+            var buttonBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Button_Menu.png");
+            if (buttonBg == null) buttonBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Button_Bg.png");
             var panelBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Panel_Bg.png");
             var sliderTrack = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Slider_Track.png");
             var sliderFill = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Slider_Fill.png");
@@ -209,7 +211,8 @@ namespace Peakingu.EditorTools
             GameObject pausePanel = CreateOverlayPanel(hudCanvas.transform, "Pause_Panel", new Color(0.04f, 0.08f, 0.15f, 0.85f));
             GameObject pauseModal = CreateModalBox(pausePanel.transform, "Modal_Pause", panelBg, 540f, 480f);
 
-            CreateTitle(pauseModal.transform, "Title_Pausa", "PAUSA", font, 48f, new Color(0.36f, 0.88f, 0.90f), 180f);
+            CreateTitle(pauseModal.transform, "Title_Pausa", "PAUSA", titleFont, 34f, new Color(0.36f, 0.88f, 0.90f), 175f);
+            CreateSeparator(pauseModal.transform, 440f, 130f);
 
             Button btnResume = CreateButton(pauseModal.transform, "Btn_Reanudar", "REANUDAR", buttonBg, font, 320f, 60f, 24f, 60f);
             Button btnSettings = CreateButton(pauseModal.transform, "Btn_Configuracion", "CONFIGURACIÓN", buttonBg, font, 320f, 60f, 24f, -20f);
@@ -225,7 +228,8 @@ namespace Peakingu.EditorTools
             GameObject settingsPanel = CreateOverlayPanel(hudCanvas.transform, "Settings_Panel", new Color(0.04f, 0.08f, 0.15f, 0.85f));
             GameObject settingsModal = CreateModalBox(settingsPanel.transform, "Modal_Settings", panelBg, 560f, 420f);
 
-            CreateTitle(settingsModal.transform, "Title_Settings", "CONFIGURACIÓN", font, 44f, Color.white, 150f);
+            CreateTitle(settingsModal.transform, "Title_Settings", "CONFIGURACIÓN", titleFont, 26f, new Color(0.36f, 0.88f, 0.90f), 150f);
+            CreateSeparator(settingsModal.transform, 460f, 108f);
 
             // Slider de Volumen
             GameObject volLabelObj = new GameObject("Label_Volumen");
@@ -305,7 +309,8 @@ namespace Peakingu.EditorTools
             GameObject goPanel = CreateOverlayPanel(hudCanvas.transform, "GameOver_Panel", new Color(0.12f, 0.03f, 0.05f, 0.92f));
             GameObject goModal = CreateModalBox(goPanel.transform, "Modal_GameOver", panelBg, 640f, 460f);
 
-            CreateTitle(goModal.transform, "Title_GameOver", "GAME OVER", font, 56f, new Color(1f, 0.28f, 0.34f), 160f);
+            CreateTitle(goModal.transform, "Title_GameOver", "GAME OVER", titleFont, 38f, new Color(1f, 0.28f, 0.34f), 165f);
+            CreateSeparator(goModal.transform, 520f, 118f);
 
             GameObject goReasonObj = new GameObject("GameOver_Reason");
             goReasonObj.transform.SetParent(goModal.transform, false);
@@ -332,7 +337,8 @@ namespace Peakingu.EditorTools
             GameObject victoryPanel = CreateOverlayPanel(hudCanvas.transform, "Victory_Panel", new Color(0.02f, 0.08f, 0.14f, 0.92f));
             GameObject victoryModal = CreateModalBox(victoryPanel.transform, "Modal_Victory", panelBg, 660f, 480f);
 
-            CreateTitle(victoryModal.transform, "Title_Victoria", "¡VICTORIA!", font, 56f, new Color(1f, 0.83f, 0.16f), 170f);
+            CreateTitle(victoryModal.transform, "Title_Victoria", "¡VICTORIA!", titleFont, 38f, new Color(1f, 0.83f, 0.16f), 175f);
+            CreateSeparator(victoryModal.transform, 540f, 128f);
 
             GameObject vicSubObj = new GameObject("Victory_Subtitle");
             vicSubObj.transform.SetParent(victoryModal.transform, false);
@@ -520,15 +526,30 @@ namespace Peakingu.EditorTools
             rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = new Vector2(0f, posY);
-            rt.sizeDelta = new Vector2(500f, 60f);
+            rt.sizeDelta = new Vector2(560f, 56f);
 
             var tmp = titleObj.AddComponent<TextMeshProUGUI>();
             if (font != null) tmp.font = font;
             tmp.text = text;
             tmp.fontSize = size;
-            tmp.fontStyle = FontStyles.Bold;
             tmp.color = color;
             tmp.alignment = TextAlignmentOptions.Center;
+        }
+
+        private static void CreateSeparator(Transform parent, float width, float posY)
+        {
+            GameObject sepObj = new GameObject("Separator_Title");
+            sepObj.transform.SetParent(parent, false);
+
+            var rt = sepObj.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(0f, posY);
+            rt.sizeDelta = new Vector2(width, 3f);
+
+            var img = sepObj.AddComponent<Image>();
+            img.color = new Color(0.36f, 0.88f, 0.90f, 0.65f);
         }
 
         private static Button CreateButton(Transform parent, string name, string label, Sprite bgSprite, TMP_FontAsset font, float width, float height, float fontSize, float posY)
@@ -551,9 +572,9 @@ namespace Peakingu.EditorTools
             var btn = btnObj.AddComponent<Button>();
             var colors = btn.colors;
             colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(0.85f, 0.95f, 1f);
-            colors.pressedColor = new Color(0.6f, 0.85f, 1f);
-            colors.selectedColor = Color.white;
+            colors.highlightedColor = new Color(0.84f, 0.95f, 1f);
+            colors.pressedColor = new Color(0.60f, 0.86f, 1f);
+            colors.selectedColor = new Color(0.91f, 0.97f, 1f);
             btn.colors = colors;
 
             GameObject textObj = new GameObject("Text");
@@ -561,16 +582,20 @@ namespace Peakingu.EditorTools
             var rtText = textObj.AddComponent<RectTransform>();
             rtText.anchorMin = Vector2.zero;
             rtText.anchorMax = Vector2.one;
-            rtText.offsetMin = Vector2.zero;
-            rtText.offsetMax = Vector2.zero;
+            rtText.offsetMin = new Vector2(12f, 4f);
+            rtText.offsetMax = new Vector2(-12f, -4f);
 
             var tmp = textObj.AddComponent<TextMeshProUGUI>();
             if (font != null) tmp.font = font;
             tmp.text = label;
             tmp.fontSize = fontSize;
             tmp.fontStyle = FontStyles.Bold;
-            tmp.color = new Color(0.05f, 0.15f, 0.3f);
+            tmp.color = new Color(0.05f, 0.15f, 0.30f);
             tmp.alignment = TextAlignmentOptions.Center;
+
+            var shadow = textObj.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0.75f, 0.94f, 1f, 0.65f);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
 
             return btn;
         }

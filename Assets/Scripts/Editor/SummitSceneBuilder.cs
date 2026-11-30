@@ -65,11 +65,11 @@ namespace Peakingu.EditorTools
         private static readonly Vector3[] GRAPPLE_POSITIONS =
         {
             new Vector3(10.0f, 34.5f, 0f),
-            new Vector3( 2.0f, 44.5f, 0f),
+            new Vector3( 5.5f, 46.5f, 0f),
             new Vector3( 5.0f, 50.5f, 0f),
             new Vector3(12.0f, 56.5f, 0f),
             new Vector3( 3.0f, 62.5f, 0f),
-            new Vector3(11.0f, 68.5f, 0f),
+            new Vector3(13.5f, 70.5f, 0f),
         };
 
         // ─────────────────────────── Plataformas del Ascenso (Paso vertical constante +2.0u) ───────────────────────────

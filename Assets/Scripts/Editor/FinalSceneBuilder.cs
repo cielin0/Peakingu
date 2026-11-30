@@ -23,7 +23,7 @@ namespace Peakingu.EditorTools
         private const string BURNT_FISH_PATH = "Assets/Sprites/Clean/Decor/pescado_quemado.png";
 
         private static readonly Vector3 PINGU_START_POS = new Vector3(-7.5f, -2.5f, 0f);
-        private static readonly Vector3 FISH_POS = new Vector3(1.8f, -1.2f, 0f);
+        private static readonly Vector3 FISH_POS = new Vector3(0f, -1.1f, 0f);
         private static readonly Vector3 FX_LOCAL_OFFSET = new Vector3(0f, 0.35f, 0f);
 
         [MenuItem("Tools/Peakingu/Construir Escena Final")]

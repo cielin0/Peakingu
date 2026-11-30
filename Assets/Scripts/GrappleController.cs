@@ -45,7 +45,7 @@ namespace Peakingu
         [SerializeField] private float releaseVelocityRetention = 1f;
 
         [Tooltip("Impulso adicional vertical al soltar con Salto (para catapultar hacia arriba).")]
-        [SerializeField] private float jumpReleaseBoost = 2f;
+        [SerializeField] private float jumpReleaseBoost = 8f;
 
         [Header("── Visuales de la Cuerda ──")]
         [Tooltip("Color del LineRenderer cuando el gancho está activo.")]
@@ -69,12 +69,17 @@ namespace Peakingu
         private LineRenderer lr;
         private DistanceJoint2D joint;
         private GrapplePoint activePoint;
+        private GrapplePoint targetedPoint;
         private bool isGrappling = false;
+        private int releasedWithJumpFrame = -1;
 
         // ─────────────────────────── Propiedades públicas ───────────────────────────
 
         /// <summary>¿Hay un gancho activo en este momento?</summary>
         public bool IsGrappling => isGrappling;
+
+        /// <summary>¿Se soltó el gancho con Salto en este mismo frame?</summary>
+        public bool JustReleasedWithJumpThisFrame => releasedWithJumpFrame == Time.frameCount;
 
         /// <summary>Punto de agarre activo (null si no hay gancho).</summary>
         public GrapplePoint ActiveGrapplePoint => activePoint;
@@ -101,12 +106,14 @@ namespace Peakingu
 
         private void Update()
         {
+            UpdateNearestTargetHighlight();
             ReadGrappleInput();
             UpdateRopeVisual();
         }
 
         private void OnDisable()
         {
+            ClearTargetedPoint();
             // Limpiar al desactivar (ej: escena de menú)
             ReleaseGrapple(addBoost: false);
         }
@@ -115,6 +122,8 @@ namespace Peakingu
 
         private void ReadGrappleInput()
         {
+            if (Time.timeScale <= 0f || (playerController != null && playerController.IsMovementLocked)) return;
+
             // Solo disponible si el jugador tiene la mejora
             if (!HasGrapplingHookUpgrade()) return;
 
@@ -195,6 +204,12 @@ namespace Peakingu
         /// </summary>
         private void AttachGrapple(GrapplePoint point)
         {
+            ClearTargetedPoint();
+            if (playerController != null)
+            {
+                playerController.CancelDash();
+            }
+
             activePoint = point;
             isGrappling = true;
 
@@ -207,7 +222,7 @@ namespace Peakingu
                 minGrappleDistance
             );
             joint.maxDistanceOnly = maxDistanceOnly;
-            joint.enableCollision = true;
+            joint.enableCollision = false;
 
             // Notificar al GrapplePoint
             activePoint.OnGrappleAttach();
@@ -237,7 +252,12 @@ namespace Peakingu
             Vector2 retainedVelocity = playerRb.linearVelocity * releaseVelocityRetention;
             if (addBoost)
             {
-                retainedVelocity += Vector2.up * jumpReleaseBoost;
+                releasedWithJumpFrame = Time.frameCount;
+                retainedVelocity.y = Mathf.Max(retainedVelocity.y, 0f) + jumpReleaseBoost;
+                if (playerController != null)
+                {
+                    playerController.NotifyGrappleJumpRelease();
+                }
             }
 
             // Destruir el joint
@@ -283,6 +303,32 @@ namespace Peakingu
         }
 
         // ─────────────────────────── Helpers ───────────────────────────
+
+        private void UpdateNearestTargetHighlight()
+        {
+            if (isGrappling || !HasGrapplingHookUpgrade() || (playerController != null && playerController.IsMovementLocked))
+            {
+                ClearTargetedPoint();
+                return;
+            }
+
+            GrapplePoint nearest = FindNearestGrapplePoint();
+            if (nearest != targetedPoint)
+            {
+                if (targetedPoint != null) targetedPoint.SetTargeted(false);
+                targetedPoint = nearest;
+                if (targetedPoint != null) targetedPoint.SetTargeted(true);
+            }
+        }
+
+        private void ClearTargetedPoint()
+        {
+            if (targetedPoint != null)
+            {
+                targetedPoint.SetTargeted(false);
+                targetedPoint = null;
+            }
+        }
 
         /// <summary>
         /// Verifica si el jugador tiene la mejora del gancho desbloqueada.

@@ -205,6 +205,7 @@ MonoBehaviour:
   moveAction: {fileID: 0}
   jumpAction: {fileID: 0}
   dashAction: {fileID: 0}
+  grappleSwingForce: 28
 --- !u!120 &3638700374478992432
 LineRenderer:
   serializedVersion: 3
@@ -342,9 +343,9 @@ MonoBehaviour:
   maxDistanceOnly: 1
   grappleLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4096
   releaseVelocityRetention: 1
-  jumpReleaseBoost: 2
+  jumpReleaseBoost: 8
   ropeColor: {r: 0.6, g: 0.85, b: 1, a: 1}
   ropeWidth: 0.06
   ropeMaterial: {fileID: 0}

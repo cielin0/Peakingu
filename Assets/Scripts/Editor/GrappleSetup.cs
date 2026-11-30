@@ -1,5 +1,6 @@
 using System.IO;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
@@ -87,59 +88,56 @@ namespace Peakingu.EditorTools
 
         private static void EnsureGrappleSprite()
         {
-            if (File.Exists(SPRITE_PATH)) return;
-
             string dir = Path.GetDirectoryName(SPRITE_PATH);
             if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
 
-            // Anillo de 32×32 pixel art que representa el punto de agarre
-            int size = 32;
+            // Anillo metálico azul hielo 16×16 pixel art (28 PPU → ~0.57 unidades)
+            int size = 16;
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
             tex.filterMode = FilterMode.Point;
 
             var clear = new Color(0, 0, 0, 0);
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                    tex.SetPixel(x, y, clear);
+            Color navy = new Color(13f / 255f, 77f / 255f, 153f / 255f, 1f);   // #0D4D99
+            Color blue = new Color(26f / 255f, 140f / 255f, 230f / 255f, 1f);  // #1A8CE6
+            Color cyan = new Color(102f / 255f, 230f / 255f, 255f / 255f, 1f); // #66E6FF
+            Color glow = new Color(230f / 255f, 251f / 255f, 255f / 255f, 1f); // #E6FBFF
 
-            int cx = size / 2, cy = size / 2;
-            int outerR = 14, innerR = 9;
-
+            float cx = 7.5f, cy = 7.5f;
             for (int y = 0; y < size; y++)
             {
                 for (int x = 0; x < size; x++)
                 {
-                    float dx = x - cx, dy = y - cy;
+                    float dx = x - cx;
+                    float dy = (size - 1 - y) - cy;
                     float dist = Mathf.Sqrt(dx * dx + dy * dy);
 
-                    if (dist <= outerR && dist >= innerR)
+                    if (dist >= 6.2f && dist <= 7.6f)
                     {
-                        // Gradiente de color celeste → azul según el ángulo
-                        float t = Mathf.Clamp01((dist - innerR) / (outerR - innerR));
-                        Color c = Color.Lerp(
-                            new Color(0.4f, 0.95f, 1f, 1f),   // celeste interior
-                            new Color(0.1f, 0.55f, 0.9f, 0.9f) // azul exterior
-                        , t);
-
-                        // Borde exterior más oscuro
-                        if (dist >= outerR - 1.5f)
-                            c = new Color(0.05f, 0.3f, 0.6f, 1f);
-
-                        tex.SetPixel(x, y, c);
+                        tex.SetPixel(x, y, navy);
                     }
-                    // Cruz interior (mira de puntería)
-                    else if ((Mathf.Abs(dx) <= 1 && Mathf.Abs(dy) <= innerR - 1f) ||
-                             (Mathf.Abs(dy) <= 1 && Mathf.Abs(dx) <= innerR - 1f))
+                    else if (dist >= 4.1f && dist < 6.2f)
                     {
-                        if (dist < innerR)
-                            tex.SetPixel(x, y, new Color(0.6f, 0.95f, 1f, 0.7f));
+                        tex.SetPixel(x, y, (dx + dy < -0.5f || dist < 4.9f) ? cyan : blue);
+                    }
+                    else if (dist >= 3.3f && dist < 4.1f)
+                    {
+                        tex.SetPixel(x, y, navy);
+                    }
+                    else if (dist < 1.9f)
+                    {
+                        tex.SetPixel(x, y, dist < 1.1f ? glow : cyan);
+                    }
+                    else
+                    {
+                        tex.SetPixel(x, y, clear);
                     }
                 }
             }
 
-            // Brillo superior izquierdo
-            tex.SetPixel(cx - 4, cy + 8, new Color(1f, 1f, 1f, 0.8f));
-            tex.SetPixel(cx - 5, cy + 7, new Color(1f, 1f, 1f, 0.5f));
+            // Brillo especular arriba a la izquierda (coordenadas Texture2D: y=0 es abajo)
+            tex.SetPixel(3, size - 1 - 4, Color.white);
+            tex.SetPixel(4, size - 1 - 3, Color.white);
+            tex.SetPixel(4, size - 1 - 4, glow);
 
             tex.Apply();
             File.WriteAllBytes(SPRITE_PATH, tex.EncodeToPNG());
@@ -149,14 +147,15 @@ namespace Peakingu.EditorTools
             var importer = AssetImporter.GetAtPath(SPRITE_PATH) as TextureImporter;
             if (importer != null)
             {
-                importer.textureType     = TextureImporterType.Sprite;
-                importer.spritePixelsPerUnit = 16;
-                importer.filterMode      = FilterMode.Point;
-                importer.spritePivot     = new Vector2(0.5f, 0.5f);
+                importer.textureType         = TextureImporterType.Sprite;
+                importer.spritePixelsPerUnit = 28;
+                importer.filterMode          = FilterMode.Point;
+                importer.textureCompression  = TextureImporterCompression.Uncompressed;
+                importer.spritePivot         = new Vector2(0.5f, 0.5f);
                 importer.SaveAndReimport();
             }
 
-            Debug.Log($"[GrappleSetup] Sprite GrapplePoint creado en '{SPRITE_PATH}'.");
+            Debug.Log($"[GrappleSetup] Sprite GrapplePoint 16x16 (28 PPU) creado en '{SPRITE_PATH}'.");
         }
 
         // ─── Paso 3: Prefab ──────────────────────────────────────────────────────
@@ -188,7 +187,19 @@ namespace Peakingu.EditorTools
             // CircleCollider2D de trigger (solo detección, no físicas sólidas)
             var col = obj.AddComponent<CircleCollider2D>();
             col.isTrigger = true;
-            col.radius    = 0.4f;
+            col.radius    = 0.28f;
+
+            // Luz 2D puntual suave para destacar en zonas oscuras como la Cueva
+            var lightObj = new GameObject("GrapplePoint_Light2D");
+            lightObj.layer = gpLayer;
+            lightObj.transform.SetParent(obj.transform, false);
+            var light2D = lightObj.AddComponent<Light2D>();
+            light2D.lightType = Light2D.LightType.Point;
+            light2D.color = new Color(0.4f, 0.9f, 1f, 1f);
+            light2D.intensity = 0.65f;
+            light2D.pointLightInnerRadius = 0.25f;
+            light2D.pointLightOuterRadius = 1.6f;
+            light2D.falloffIntensity = 0.65f;
 
             // Componente lógico
             obj.AddComponent<GrapplePoint>();
@@ -238,7 +249,14 @@ namespace Peakingu.EditorTools
                         lr.sortingOrder = 20;
                     }
 
-                    root.AddComponent<GrappleController>();
+                    var gc = root.AddComponent<GrappleController>();
+                    var so = new SerializedObject(gc);
+                    var layerProp = so.FindProperty("grappleLayer");
+                    if (layerProp != null)
+                    {
+                        layerProp.intValue = LayerMask.GetMask(LAYER_NAME);
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                    }
                     Debug.Log("[GrappleSetup] GrappleController añadido a Pingu.prefab.");
                 }
                 else

@@ -49,8 +49,8 @@ MonoBehaviour:
   currentLives: 5
   currentCoins: 0
   initialTimeInSeconds: 1200
+  timerSpeedMultiplier: 1
   timerIsRunning: 1
-  currentTimeRemaining: 0
   spawnPosition: {x: -8, y: -1, z: 0}
 --- !u!114 &-6146117216539164960
 MonoBehaviour:
