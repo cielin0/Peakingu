@@ -33,7 +33,7 @@ namespace Peakingu.EditorTools
             // Ejecutable manualmente desde Tools -> Peakingu -> Reparar Plataformas y Transición de Niveles
         }
 
-        [MenuItem("Tools/Peakingu/Reparar Plataformas y Transicion de Niveles")]
+        [MenuItem("Tools/Peakingu/[OBSOLETO] Reparar Plataformas y Transicion de Niveles")]
         public static void ExecuteFix()
         {
             try

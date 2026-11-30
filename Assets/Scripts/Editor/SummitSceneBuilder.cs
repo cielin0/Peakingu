@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -10,6 +9,55 @@ namespace Peakingu.EditorTools
 {
     public static class SummitSceneBuilder
     {
+        public static readonly ChallengeSpec[] MandatoryChallenges =
+        {
+            new ChallengeSpec
+            {
+                name = "Piso 1 (Base): Saliente Jet-Boots + Dash",
+                type = ChallengeType.EscalonVertical,
+                xStart = 8f, xEnd = 15f, yStart = -2f, yEnd = 16f,
+                size = 7.0f,
+                requiredMechanic = "Jet-Boots + Dash",
+                theoreticalMaxReach = 9.44f
+            },
+            new ChallengeSpec
+            {
+                name = "Piso 2 (Gancho vertical): Zigzag 14.0u",
+                type = ChallengeType.SeccionGanchoVertical,
+                xStart = -10f, xEnd = 15f, yStart = 16f, yEnd = 30f,
+                size = 14.0f,
+                requiredMechanic = "Mano con Gancho (3 anclajes + jumpReleaseBoost)",
+                theoreticalMaxReach = 15.0f
+            },
+            new ChallengeSpec
+            {
+                name = "Piso 3 (Hielo y estalactitas): Doble Hidrodash 19.0u",
+                type = ChallengeType.HuecoHorizontal,
+                xStart = 0f, xEnd = 19f, yStart = 37f, yEnd = 40f,
+                size = 19.0f,
+                requiredMechanic = "Hidrodash (2 dashes) + Hielo",
+                theoreticalMaxReach = 20.5f
+            },
+            new ChallengeSpec
+            {
+                name = "Piso 4 (Pared de combos): Combo 20.0u sin descanso",
+                type = ChallengeType.SeccionGanchoHorizontal,
+                xStart = -4f, xEnd = 16f, yStart = 51f, yEnd = 60f,
+                size = 20.0f,
+                requiredMechanic = "Doble salto + Gancho + Dash + Doble salto",
+                theoreticalMaxReach = 22.0f
+            },
+            new ChallengeSpec
+            {
+                name = "Piso 5 (Cumbre): Subida final + salto preciso",
+                type = ChallengeType.EscalonVertical,
+                xStart = -9f, xEnd = 18f, yStart = 75.5f, yEnd = 82f,
+                size = 8.5f,
+                requiredMechanic = "Gancho + Doble salto + Hidrodash",
+                theoreticalMaxReach = 9.44f
+            }
+        };
+
         // ─────────────────────────── Rutas de Assets ───────────────────────────
         private const string SCENE_PATH = "Assets/Scenes/Nivel5.unity";
         private const string LEVEL_DATA_PATH = "Assets/Resources/Levels/Level_5.asset";
@@ -22,68 +70,73 @@ namespace Peakingu.EditorTools
         private const string GOAL_PREFAB_PATH = "Assets/Prefabs/LevelGoal.prefab";
         private const string COIN_SECRET_PREFAB_PATH = "Assets/Prefabs/Coin_Secret.prefab";
         private const string MERCHANT_PREFAB_PATH = "Assets/Prefabs/Merchant.prefab";
-        private const string CARTEL_PREFAB_PATH = "Assets/Prefabs/Cartel.prefab";
+        private const string STALACTITE_PREFAB_PATH = "Assets/Prefabs/Stalactite.prefab";
         private const string CIMA_BG_PATH = "Assets/Sprites/Clean/Background/cima.png";
         private const string CASA_SPRITE_PATH = "Assets/Sprites/Clean/Decor/casa.png";
 
-        // ─────────────────────────── Constantes de Altura y Límites ───────────────────────────
+        // ─────────────────────────── Constantes de Altura (84u ascenso) ───────────────────────────
         private const int BASE_GROUND_X_MIN = -14;
-        private const int BASE_GROUND_X_MAX = 16;
+        private const int BASE_GROUND_X_MAX = 8;
         private const int BASE_GROUND_Y_TOP = -3; // Superficie en Y = -2.0
-        private const float BASE_SURFACE_Y = -2.0f;
 
         private const int SUMMIT_X_MIN = 0;
         private const int SUMMIT_X_MAX = 12;
-        private const int SUMMIT_Y_TOP = 67;      // Superficie en Y = 68.0 (Ascenso total: 70 unidades)
-        private const float SUMMIT_SURFACE_Y = 68.0f;
+        private const int SUMMIT_Y_TOP = 81;      // Superficie en Y = 82.0 (Ascenso total: 84 unidades)
+        private const float SUMMIT_SURFACE_Y = 82.0f;
 
         private static readonly Vector3 PLAYER_SPAWN_POS = new Vector3(-10f, -1.0f, 0f);
         private static readonly Vector3 MERCHANT_POS = new Vector3(-4.0f, -2.0f, 0f);
-        private static readonly Vector3 KILLZONE_POS = new Vector3(6f, -12f, 0f);
-        private static readonly Vector2 KILLZONE_SIZE = new Vector2(140f, 4f);
+        private static readonly Vector3 KILLZONE_POS = new Vector3(8f, -12f, 0f);
+        private static readonly Vector2 KILLZONE_SIZE = new Vector2(160f, 4f);
 
         private const float CONFINER_MIN_X = -20f;
-        private const float CONFINER_MAX_X = 32f;
+        private const float CONFINER_MAX_X = 34f;
         private const float CONFINER_MIN_Y = -6f;
-        private const float CONFINER_MAX_Y = 76f;
+        private const float CONFINER_MAX_Y = 90f;
 
         // ─────────────────────────── Fondo y Casa en la Cima ───────────────────────────
-        private static readonly Color SKY_TOP_COLOR = new Color(0.055f, 0.141f, 0.294f, 1f); // RGB (14, 36, 75)
-        private static readonly Vector3 BG_START_POS = new Vector3(4f, 3.0f, 5f);
-        private static readonly Vector3 BG_SCALE = new Vector3(1.6f, 1.6f, 1f);
-        private const float BG_PARALLAX_X = 0.12f;
-        private const float BG_PARALLAX_Y = 0.90f;
+        private static readonly Color SKY_TOP_COLOR = new Color(0.055f, 0.141f, 0.294f, 1f);
+        private static readonly Vector3 BG_START_POS = new Vector3(7f, 4.0f, 5f);
+        private static readonly Vector3 BG_SCALE = new Vector3(1.65f, 1.65f, 1f);
+        private const float BG_PARALLAX_X = 0.25f;
+        private const float BG_PARALLAX_Y = 0.92f;
 
         private static readonly Vector3 CASA_POS = new Vector3(8.5f, SUMMIT_SURFACE_Y, 0f);
         private static readonly Vector3 GOAL_POS = new Vector3(6.2f, SUMMIT_SURFACE_Y + 1.45f, 0f);
 
-        // ─────────────────────────── Checkpoints (5 repartidos tras cada desafío) ───────────────────────────
+        // ─────────────────────────── Checkpoints (6 repartidos tras cada piso) ───────────────────────────
         private static readonly Vector3[] CHECKPOINT_POSITIONS =
         {
-            new Vector3(17.5f, 16.95f, 0f), // CP1: Tras Tramo 1 (Hidrodash + Jet-Boots)
-            new Vector3(-5.5f, 25.95f, 0f), // CP2: Tras cornisas de hielo iniciales
-            new Vector3(-8.5f, 38.95f, 0f), // CP3: Tras combinación Gancho + Hielo
-            new Vector3( 9.0f, 52.95f, 0f), // CP4: Mitad Cresta Combinada
-            new Vector3(-2.5f, 61.95f, 0f), // CP5: Recta final hacia la cima
+            new Vector3(-7.0f, 16.95f, 0f), // CP1: Fin Piso 1 (Base)
+            new Vector3(12.0f, 30.95f, 0f), // CP2: Fin Piso 2 (Gancho vertical 14u)
+            new Vector3(14.0f, 44.95f, 0f), // CP3: Fin Piso 3 (Hielo + Doble Hidrodash 19u)
+            new Vector3( 6.0f, 48.95f, 0f), // CP4: Antes de Piso 4 (Pared de combos, 8.9u de CP3)
+            new Vector3(-1.5f, 62.95f, 0f), // CP5: Tras Piso 4 (15.9u de CP4)
+            new Vector3(15.0f, 72.95f, 0f), // CP6: En Piso 5 antes del salto final (19.3u de CP5)
         };
 
         // ─────────────────────────── GrapplePoints (10 en ruta principal + exterior) ───────────────────────────
         private static readonly Vector3[] GRAPPLE_POSITIONS =
         {
-            new Vector3( 7.5f, 32.0f, 0f),
-            new Vector3(-2.0f, 41.0f, 0f),
-            new Vector3( 4.5f, 47.0f, 0f),
-            new Vector3( 2.0f, 51.0f, 0f),
-            new Vector3(12.0f, 57.5f, 0f),
-            new Vector3( 5.5f, 60.5f, 0f),
-            new Vector3(11.0f, 67.5f, 0f),
-            // Ruta alternativa exterior
-            new Vector3(21.0f, 20.5f, 0f),
-            new Vector3(24.5f, 38.5f, 0f),
-            new Vector3(21.5f, 51.5f, 0f),
+            // Piso 2: Gancho vertical en zigzag (3)
+            new Vector3(-1.0f, 22.0f, 0f),
+            new Vector3( 6.0f, 27.5f, 0f),
+            new Vector3(12.0f, 33.5f, 0f),
+
+            // Piso 4: Pared de combos (2)
+            new Vector3( 5.0f, 58.0f, 0f),
+            new Vector3(11.0f, 61.0f, 0f),
+
+            // Piso 5: Cumbre (2)
+            new Vector3(13.0f, 71.5f, 0f),
+            new Vector3( 9.0f, 77.5f, 0f),
+
+            // Ruta alternativa exterior derecha (3)
+            new Vector3(21.0f, 25.0f, 0f),
+            new Vector3(24.5f, 46.5f, 0f),
+            new Vector3(22.5f, 65.5f, 0f),
         };
 
-        // ─────────────────────────── Plataformas del Ascenso ───────────────────────────
         private struct PlatformDef
         {
             public int xStart;
@@ -94,107 +147,112 @@ namespace Peakingu.EditorTools
 
         private static readonly PlatformDef[] PLATFORMS =
         {
-            // Tramo 1: Jet-Boots + Hidrodash (hueco 10u en x=2..11 y x=5..14)
-            new PlatformDef { xStart =  -4, xEnd =  1, yTop =  0, isIce = false }, // Sup 1 (+3.0u Jet-Boots)
-            new PlatformDef { xStart =  12, xEnd = 16, yTop =  0, isIce = false }, // Sup 1 (Hidrodash 10u)
-            new PlatformDef { xStart =   6, xEnd = 10, yTop =  4, isIce = false }, // Sup 5 (+4.0u Jet-Boots)
-            new PlatformDef { xStart =  -2, xEnd =  3, yTop =  7, isIce = false }, // Sup 8
-            new PlatformDef { xStart = -10, xEnd = -5, yTop = 10, isIce = false }, // Sup 11
-            new PlatformDef { xStart =  -2, xEnd =  4, yTop = 13, isIce = false }, // Sup 14
-            new PlatformDef { xStart =  15, xEnd = 20, yTop = 15, isIce = false }, // Sup 16 (CP1, Hidrodash 10u)
+            // Piso 1: Base (0..15)
+            new PlatformDef { xStart =  11, xEnd = 15, yTop =  4, isIce = false }, // sup 5 (+7u)
+            new PlatformDef { xStart =  -2, xEnd =  3, yTop = 10, isIce = false }, // sup 11 (+6u)
+            new PlatformDef { xStart = -10, xEnd = -4, yTop = 15, isIce = false }, // sup 16 (CP1)
 
-            // Tramo 2: Cornisas de Hielo + Gancho
-            new PlatformDef { xStart =   9, xEnd = 13, yTop = 18, isIce = true  }, // Sup 19
-            new PlatformDef { xStart =   1, xEnd =  5, yTop = 21, isIce = true  }, // Sup 22
-            new PlatformDef { xStart =  -8, xEnd = -3, yTop = 24, isIce = false }, // Sup 25 (CP2)
-            new PlatformDef { xStart =  -1, xEnd =  3, yTop = 27, isIce = true  }, // Sup 28
-            new PlatformDef { xStart =  11, xEnd = 15, yTop = 30, isIce = false }, // Sup 31
-            new PlatformDef { xStart =   3, xEnd =  7, yTop = 34, isIce = false }, // Sup 35 (+4.0u Jet-Boots)
-            new PlatformDef { xStart = -11, xEnd = -6, yTop = 37, isIce = false }, // Sup 38 (CP3)
+            // Piso 2: Gancho vertical (15..30)
+            new PlatformDef { xStart =   2, xEnd =  5, yTop = 22, isIce = false }, // sup 23
+            new PlatformDef { xStart =   9, xEnd = 15, yTop = 29, isIce = false }, // sup 30 (CP2)
 
-            // Tramo 3: Cresta Combinada (Gancho + Hidrodash + Hielo)
-            new PlatformDef { xStart =  -2, xEnd =  2, yTop = 40, isIce = true  }, // Sup 41
-            new PlatformDef { xStart =   7, xEnd = 12, yTop = 43, isIce = false }, // Sup 44
-            new PlatformDef { xStart =  -2, xEnd =  3, yTop = 47, isIce = false }, // Sup 48 (+4.0u Jet-Boots)
-            new PlatformDef { xStart =   6, xEnd = 12, yTop = 51, isIce = false }, // Sup 52 (CP4)
-            new PlatformDef { xStart =  14, xEnd = 18, yTop = 54, isIce = true  }, // Sup 55
-            new PlatformDef { xStart =   7, xEnd = 11, yTop = 57, isIce = false }, // Sup 58
-            new PlatformDef { xStart =  -5, xEnd =  0, yTop = 60, isIce = false }, // Sup 61 (CP5)
-            new PlatformDef { xStart =   3, xEnd =  8, yTop = 63, isIce = true  }, // Sup 64
+            // Piso 3: Hielo estrecho + estalactitas + Doble Hidrodash 19u (30..45)
+            new PlatformDef { xStart =   2, xEnd =  4, yTop = 33, isIce = true  }, // sup 34 (3u estrecha)
+            new PlatformDef { xStart =  -5, xEnd = -1, yTop = 37, isIce = false }, // sup 38 (despegue firme)
+            new PlatformDef { xStart =  19, xEnd = 22, yTop = 37, isIce = true  }, // sup 38 (aterrizaje 4u tras 19u!)
+            new PlatformDef { xStart =  12, xEnd = 16, yTop = 43, isIce = false }, // sup 44 (CP3)
+            // Techo soporte para estalactitas del Piso 3
+            new PlatformDef { xStart =   1, xEnd =  5, yTop = 44, isIce = false },
+            new PlatformDef { xStart =  18, xEnd = 22, yTop = 44, isIce = false },
 
-            // Ruta alternativa exterior (arriesgada, derecha x=22..26)
-            new PlatformDef { xStart =  22, xEnd = 25, yTop = 22, isIce = false }, // Sup 23
-            new PlatformDef { xStart =  23, xEnd = 26, yTop = 32, isIce = true  }, // Sup 33
-            new PlatformDef { xStart =  22, xEnd = 25, yTop = 44, isIce = false }, // Sup 45
+            // Piso 4: Pared de combos (45..62)
+            new PlatformDef { xStart =   4, xEnd =  8, yTop = 48, isIce = false }, // sup 49 (CP4)
+            new PlatformDef { xStart =  -3, xEnd =  0, yTop = 53, isIce = false }, // sup 54
+            new PlatformDef { xStart =  -4, xEnd =  1, yTop = 61, isIce = false }, // sup 62 (CP5)
+
+            // Piso 5: Cumbre (62..82)
+            new PlatformDef { xStart =   5, xEnd =  9, yTop = 66, isIce = true  }, // sup 67
+            new PlatformDef { xStart =  14, xEnd = 18, yTop = 71, isIce = false }, // sup 72 (CP6)
+            new PlatformDef { xStart =  -9, xEnd = -5, yTop = 76, isIce = false }, // sup 77 (salto precisión a cima)
+
+            // Ruta alternativa exterior derecha (22..26)
+            new PlatformDef { xStart =  22, xEnd = 25, yTop = 26, isIce = false }, // sup 27
+            new PlatformDef { xStart =  23, xEnd = 26, yTop = 50, isIce = true  }, // sup 51
+            new PlatformDef { xStart =  21, xEnd = 24, yTop = 68, isIce = false }, // sup 69
         };
 
         // ─────────────────────────── 50 Monedas Normales ───────────────────────────
         private static readonly Vector3[] COIN_POSITIONS =
         {
+            // Piso 1 (10)
             new Vector3(-7.0f, -1.2f, 0f),
-            new Vector3(-2.0f,  1.8f, 0f),
-            new Vector3( 0.5f,  1.8f, 0f),
-            new Vector3( 4.0f,  2.4f, 0f),
-            new Vector3( 6.5f,  2.6f, 0f),
-            new Vector3( 9.0f,  2.4f, 0f),
-            new Vector3(13.5f,  1.8f, 0f),
-            new Vector3(15.0f,  1.8f, 0f),
-            new Vector3( 8.0f,  5.8f, 0f),
-            new Vector3( 0.5f,  8.8f, 0f),
+            new Vector3( 1.0f, -1.2f, 0f),
+            new Vector3( 6.0f,  1.5f, 0f),
+            new Vector3(12.0f,  5.8f, 0f),
+            new Vector3(14.0f,  5.8f, 0f),
+            new Vector3( 6.0f,  9.5f, 0f),
+            new Vector3( 0.0f, 11.8f, 0f),
+            new Vector3( 2.0f, 11.8f, 0f),
+            new Vector3(-5.0f, 16.8f, 0f),
+            new Vector3(-9.0f, 16.8f, 0f),
 
-            new Vector3(-7.5f, 11.8f, 0f),
-            new Vector3( 1.0f, 14.8f, 0f),
-            new Vector3( 6.5f, 16.2f, 0f),
-            new Vector3( 9.5f, 16.6f, 0f),
-            new Vector3(12.5f, 16.2f, 0f),
-            new Vector3(16.0f, 16.8f, 0f),
-            new Vector3(11.0f, 19.8f, 0f),
-            new Vector3( 3.0f, 22.8f, 0f),
-            new Vector3(-4.0f, 25.8f, 0f),
-            new Vector3( 1.0f, 28.8f, 0f),
+            // Piso 2 (8)
+            new Vector3(-3.0f, 19.5f, 0f),
+            new Vector3( 0.0f, 21.0f, 0f),
+            new Vector3( 3.5f, 23.8f, 0f),
+            new Vector3( 5.0f, 26.0f, 0f),
+            new Vector3( 8.0f, 29.0f, 0f),
+            new Vector3(10.0f, 30.8f, 0f),
+            new Vector3(13.5f, 30.8f, 0f),
+            new Vector3( 7.0f, 32.8f, 0f),
 
-            new Vector3( 5.0f, 30.8f, 0f),
-            new Vector3( 8.5f, 31.2f, 0f),
-            new Vector3(13.0f, 31.8f, 0f),
-            new Vector3( 5.0f, 35.8f, 0f),
-            new Vector3(-2.0f, 37.8f, 0f),
-            new Vector3(-7.0f, 38.8f, 0f),
-            new Vector3( 0.0f, 41.8f, 0f),
-            new Vector3( 4.5f, 44.5f, 0f),
-            new Vector3( 9.5f, 44.8f, 0f),
-            new Vector3( 4.5f, 48.0f, 0f),
+            // Piso 3: Hielo + Doble Hidrodash 19u (12)
+            new Vector3( 3.0f, 34.8f, 0f),
+            new Vector3(-3.0f, 38.8f, 0f),
+            new Vector3( 2.0f, 39.8f, 0f),
+            new Vector3( 5.5f, 40.6f, 0f),
+            new Vector3( 9.5f, 41.0f, 0f),
+            new Vector3(13.5f, 40.6f, 0f),
+            new Vector3(17.0f, 39.8f, 0f),
+            new Vector3(20.5f, 38.8f, 0f),
+            new Vector3(18.0f, 41.8f, 0f),
+            new Vector3(15.5f, 44.8f, 0f),
+            new Vector3(12.5f, 44.8f, 0f),
+            new Vector3( 9.5f, 47.0f, 0f),
 
-            new Vector3( 0.5f, 48.8f, 0f),
-            new Vector3( 3.5f, 51.0f, 0f),
-            new Vector3( 7.5f, 52.8f, 0f),
-            new Vector3(11.0f, 52.8f, 0f),
-            new Vector3(16.0f, 55.8f, 0f),
-            new Vector3(12.5f, 56.8f, 0f),
-            new Vector3( 9.0f, 58.8f, 0f),
-            new Vector3( 4.5f, 59.8f, 0f),
-            new Vector3(-1.0f, 61.8f, 0f),
-            new Vector3(-4.0f, 61.8f, 0f),
+            // Piso 4: Pared de combos (10)
+            new Vector3( 4.5f, 49.8f, 0f),
+            new Vector3( 2.0f, 52.0f, 0f),
+            new Vector3(-1.5f, 54.8f, 0f),
+            new Vector3( 2.0f, 56.5f, 0f),
+            new Vector3( 5.0f, 56.8f, 0f),
+            new Vector3( 8.0f, 59.0f, 0f),
+            new Vector3(10.5f, 59.5f, 0f),
+            new Vector3( 5.0f, 61.5f, 0f),
+            new Vector3( 0.5f, 62.8f, 0f),
+            new Vector3(-3.5f, 62.8f, 0f),
 
-            new Vector3( 1.5f, 64.5f, 0f),
-            new Vector3( 5.5f, 64.8f, 0f),
-            new Vector3( 7.5f, 64.8f, 0f),
-            new Vector3(10.0f, 68.8f, 0f),
-            new Vector3(11.5f, 68.8f, 0f),
-            new Vector3( 9.5f, 68.8f, 0f),
-            new Vector3( 4.0f, 68.8f, 0f),
-            new Vector3( 2.0f, 68.8f, 0f),
-            new Vector3( 0.5f, 68.8f, 0f),
-            new Vector3(-6.0f, 25.8f, 0f),
+            // Piso 5: Cumbre (10)
+            new Vector3( 7.0f, 67.8f, 0f),
+            new Vector3(11.0f, 70.0f, 0f),
+            new Vector3(14.5f, 72.8f, 0f),
+            new Vector3(17.5f, 72.8f, 0f),
+            new Vector3( 9.0f, 75.5f, 0f),
+            new Vector3(-6.0f, 77.8f, 0f),
+            new Vector3(-3.0f, 80.5f, 0f),
+            new Vector3(-1.0f, 82.8f, 0f),
+            new Vector3( 2.0f, 82.8f, 0f),
+            new Vector3( 4.0f, 82.8f, 0f),
         };
 
         // ─────────────────────────── 5 Monedas Secretas (25 valor total) en ruta exterior ───────────────────────────
         private static readonly Vector3[] SECRET_COIN_POSITIONS =
         {
-            new Vector3(23.5f, 24.2f, 0f),
-            new Vector3(24.5f, 34.2f, 0f),
-            new Vector3(24.5f, 39.8f, 0f),
-            new Vector3(23.5f, 46.2f, 0f),
-            new Vector3(20.5f, 54.0f, 0f),
+            new Vector3(23.5f, 27.8f, 0f),
+            new Vector3(23.5f, 34.0f, 0f),
+            new Vector3(24.5f, 51.8f, 0f),
+            new Vector3(22.5f, 69.8f, 0f),
+            new Vector3(19.0f, 75.0f, 0f),
         };
 
         private static readonly string[] SUELO_NAMES =
@@ -217,32 +275,22 @@ namespace Peakingu.EditorTools
 
                 var scene = EditorSceneManager.OpenScene(SCENE_PATH, OpenSceneMode.Single);
 
-                // 1. Limpiar objetos de Nivel1 que no pertenecen a la Cima
                 RemoveUnusedNivel1Objects();
-
-                // 2. Configurar Pingu, KillZone y Scene Root
                 SetupSceneMetadataAndPlayer();
-
-                // 3. Reconstruir Tilemaps (Ground + Ice + Decoration)
                 BuildTilemaps();
-
-                // 4. Instanciar Mercader, 5 Checkpoints, 50 Monedas, 5 Secretas y 10 GrapplePoints
                 BuildMerchant();
                 BuildCheckpoints();
                 BuildCoins();
                 BuildGrapplePoints();
-
-                // 5. Configurar Cámara, Confiner y Fondo con Parallax
+                BuildStalactites();
                 SetupCameraAndParallaxBackground();
-
-                // 6. Configurar Meseta de la Cima: Casa + LevelGoal (Level_5.asset)
                 BuildSummitHouseAndGoal();
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
                 AssetDatabase.SaveAssets();
 
-                Debug.Log("[SummitSceneBuilder] SUCCESS: Nivel 5 'Cima Peakingu' construido (ascenso 70u, 3 Checkpoints, 25 Monedas, 6 GrapplePoints, Casa y LevelGoal).");
+                Debug.Log("[SummitSceneBuilder] SUCCESS: Nivel 5 'Cima Peakingu' (84u ascenso, 5 pisos, 50 monedas + 5 secretas, 6 checkpoints, 10 GrapplePoints).");
             }
             catch (System.Exception ex)
             {
@@ -252,34 +300,17 @@ namespace Peakingu.EditorTools
 
         private static void RemoveUnusedNivel1Objects()
         {
-            string[] toRemove = { "Merchant_NPC", "Canvas_Shop", "Background_Mountains", "Background_Cima", "Coins_Container", "Checkpoints_Container", "GrapplePoints_Container", "Casa_Cima" };
+            string[] toRemove = { "Merchant_NPC", "Canvas_Shop", "Background_Mountains", "Background_Cima", "Coins_Container", "Checkpoints_Container", "GrapplePoints_Container", "Stalactites_Container", "Casa_Cima", "Decor_Extra_Cima" };
             foreach (var name in toRemove)
             {
                 var obj = GameObject.Find(name);
                 if (obj != null) Object.DestroyImmediate(obj);
             }
-            foreach (var m in Object.FindObjectsByType<MerchantNPC>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                Object.DestroyImmediate(m.gameObject);
-            }
-
-            // Eliminar checkpoints y metas previos sueltos
-            foreach (var cp in Object.FindObjectsByType<Checkpoint>(FindObjectsSortMode.None))
-            {
-                Object.DestroyImmediate(cp.gameObject);
-            }
-            foreach (var goal in Object.FindObjectsByType<LevelGoal>(FindObjectsSortMode.None))
-            {
-                Object.DestroyImmediate(goal.gameObject);
-            }
-            foreach (var gp in Object.FindObjectsByType<GrapplePoint>(FindObjectsSortMode.None))
-            {
-                Object.DestroyImmediate(gp.gameObject);
-            }
-            foreach (var coin in Object.FindObjectsByType<Coin>(FindObjectsSortMode.None))
-            {
-                Object.DestroyImmediate(coin.gameObject);
-            }
+            foreach (var m in Object.FindObjectsByType<MerchantNPC>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(m.gameObject);
+            foreach (var cp in Object.FindObjectsByType<Checkpoint>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(cp.gameObject);
+            foreach (var goal in Object.FindObjectsByType<LevelGoal>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(goal.gameObject);
+            foreach (var gp in Object.FindObjectsByType<GrapplePoint>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(gp.gameObject);
+            foreach (var coin in Object.FindObjectsByType<Coin>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(coin.gameObject);
         }
 
         private static void SetupSceneMetadataAndPlayer()
@@ -331,14 +362,12 @@ namespace Peakingu.EditorTools
                 tmDecor.tileAnchor = new Vector3(0.5f, 0f, 0f);
             }
 
-            // Base nevada inicial y meseta de la cima en Ground
             if (tmGround != null)
             {
                 Build2RowPlatform(tmGround, sueloTiles, BASE_GROUND_X_MIN, BASE_GROUND_X_MAX, BASE_GROUND_Y_TOP);
                 Build2RowPlatform(tmGround, sueloTiles, SUMMIT_X_MIN, SUMMIT_X_MAX, SUMMIT_Y_TOP);
             }
 
-            // Plataformas del ascenso
             foreach (var p in PLATFORMS)
             {
                 if (p.isIce && tmIce != null && iceTile != null)
@@ -355,19 +384,17 @@ namespace Peakingu.EditorTools
                 }
             }
 
-            // Decoración ligera en la base y en la meseta final
-            if (tmDecor != null)
-            {
-                var pino1 = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemaps/Tiles/Decor/pino_01.asset");
-                var pino2 = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemaps/Tiles/Decor/pino_02.asset");
-                var roca1 = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemaps/Tiles/Decor/roca_01.asset");
-                if (pino1 != null) tmDecor.SetTile(new Vector3Int(-13, -2, 0), pino1);
-                if (roca1 != null) tmDecor.SetTile(new Vector3Int(13, -2, 0), roca1);
-                if (pino2 != null) tmDecor.SetTile(new Vector3Int(2, 68, 0), pino2);
-                EditorUtility.SetDirty(tmDecor);
-            }
+            // Decoración de cobertura completa (pino_01, pino_04, pino_08, roca_01, huellas)
+            var decorExtra = new GameObject("Decor_Extra_Cima");
+            PlaceDecorSprite(decorExtra.transform, "pino_01", new Vector3(-12.5f, -2.0f, 0f));
+            PlaceDecorSprite(decorExtra.transform, "pino_04", new Vector3(-8.0f, -2.0f, 0f));
+            PlaceDecorSprite(decorExtra.transform, "pino_08", new Vector3( 2.0f, SUMMIT_SURFACE_Y, 0f));
+            PlaceDecorSprite(decorExtra.transform, "roca_01", new Vector3( 6.5f, -2.0f, 0f));
+            PlaceDecorSprite(decorExtra.transform, "roca_03", new Vector3( 3.5f, -2.0f, 0f));
+            PlaceDecorSprite(decorExtra.transform, "roca_04", new Vector3(14.5f, 30.0f, 0f));
+            PlaceDecorSprite(decorExtra.transform, "monticulo_03", new Vector3( 1.0f, -2.0f, 0f));
+            PlaceDecorSprite(decorExtra.transform, "huellas", new Vector3( 4.0f, SUMMIT_SURFACE_Y + 0.05f, 0f));
 
-            // Asegurar PhysicsMaterial2D resbaladizo y regenerar geometría de colisión
             if (iceObj != null && iceMat != null)
             {
                 var iceTmCol = iceObj.GetComponent<TilemapCollider2D>();
@@ -380,6 +407,19 @@ namespace Peakingu.EditorTools
 
             RefreshTilemapAndCollider(groundObj, tmGround);
             RefreshTilemapAndCollider(iceObj, tmIce);
+        }
+
+        private static void PlaceDecorSprite(Transform parent, string spriteName, Vector3 pos)
+        {
+            var sp = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Sprites/Clean/Decor/{spriteName}.png");
+            if (sp == null) return;
+            var go = new GameObject($"Decor_{spriteName}");
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sp;
+            sr.sortingLayerName = "Environment";
+            sr.sortingOrder = 1;
         }
 
         private static void Build2RowPlatform(Tilemap tm, Tile[] tiles, int xStart, int xEnd, int yTop)
@@ -406,6 +446,16 @@ namespace Peakingu.EditorTools
             EditorUtility.SetDirty(obj);
         }
 
+        private static void BuildMerchant()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(MERCHANT_PREFAB_PATH);
+            if (prefab == null) return;
+
+            var m = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            m.name = "Merchant_NPC";
+            m.transform.position = MERCHANT_POS;
+        }
+
         private static void BuildCheckpoints()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CHECKPOINT_PREFAB_PATH);
@@ -419,16 +469,6 @@ namespace Peakingu.EditorTools
                 cp.transform.position = CHECKPOINT_POSITIONS[i];
                 cp.transform.localScale = Vector3.one;
             }
-        }
-
-        private static void BuildMerchant()
-        {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(MERCHANT_PREFAB_PATH);
-            if (prefab == null) return;
-
-            var m = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-            m.name = "Merchant_NPC";
-            m.transform.position = MERCHANT_POS;
         }
 
         private static void BuildCoins()
@@ -469,6 +509,25 @@ namespace Peakingu.EditorTools
                 var gp = (GameObject)PrefabUtility.InstantiatePrefab(prefab, container.transform);
                 gp.name = $"GrapplePoint_{i + 1}";
                 gp.transform.position = GRAPPLE_POSITIONS[i];
+            }
+        }
+
+        private static void BuildStalactites()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(STALACTITE_PREFAB_PATH);
+            if (prefab == null) return;
+
+            var container = new GameObject("Stalactites_Container");
+            Vector3[] positions =
+            {
+                new Vector3( 3.0f, 43.85f, 0f),
+                new Vector3(20.0f, 43.85f, 0f),
+            };
+            for (int i = 0; i < positions.Length; i++)
+            {
+                var st = (GameObject)PrefabUtility.InstantiatePrefab(prefab, container.transform);
+                st.name = $"Stalactite_{i + 1}";
+                st.transform.position = positions[i];
             }
         }
 

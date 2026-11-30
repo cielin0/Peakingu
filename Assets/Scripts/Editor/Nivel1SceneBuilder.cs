@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using Unity.Cinemachine;
 
 namespace Peakingu.EditorTools
 {
@@ -11,11 +12,57 @@ namespace Peakingu.EditorTools
         private const string SCENE_PATH = "Assets/Scenes/Nivel1.unity";
         private const string LEVEL_DATA_PATH = "Assets/Resources/Levels/Level_1.asset";
         private const string TILES_DIR = "Assets/Tilemaps/Tiles";
+        private const string ICE_TILE_PATH = "Assets/Tilemaps/Ice_RandomTile.asset";
+        private const string ICE_PHYSICS_MAT_PATH = "Assets/Physics/Ice_Material2D.physicsMaterial2D";
         private const string COIN_PREFAB_PATH = "Assets/Prefabs/Coin.prefab";
         private const string COIN_SECRET_PREFAB_PATH = "Assets/Prefabs/Coin_Secret.prefab";
         private const string CHECKPOINT_PREFAB_PATH = "Assets/Prefabs/Checkpoint.prefab";
         private const string CARTEL_PREFAB_PATH = "Assets/Prefabs/Cartel.prefab";
         private const string GOAL_PREFAB_PATH = "Assets/Prefabs/LevelGoal.prefab";
+
+        public static readonly ChallengeSpec[] MandatoryChallenges =
+        {
+            new ChallengeSpec
+            {
+                name = "Acto 1 (Enseñar): Hueco Dash 7.0u",
+                type = ChallengeType.HuecoHorizontal,
+                xStart = 4f,
+                xEnd = 11f,
+                size = 7.0f,
+                requiredMechanic = "Salto + Dash normal",
+                theoreticalMaxReach = 10.02f
+            },
+            new ChallengeSpec
+            {
+                name = "Acto 2 (Practicar): Hueco Dash 8.0u",
+                type = ChallengeType.HuecoHorizontal,
+                xStart = 17f,
+                xEnd = 25f,
+                size = 8.0f,
+                requiredMechanic = "Salto + Dash normal",
+                theoreticalMaxReach = 10.02f
+            },
+            new ChallengeSpec
+            {
+                name = "Acto 2 (Practicar): Hueco Dash 8.0u a cornisa +1u",
+                type = ChallengeType.HuecoHorizontal,
+                xStart = 34f,
+                xEnd = 42f,
+                size = 8.0f,
+                requiredMechanic = "Salto + Dash normal",
+                theoreticalMaxReach = 10.02f
+            },
+            new ChallengeSpec
+            {
+                name = "Acto 3 (Examen): Secuencia 3 Huecos Dash (8.0u)",
+                type = ChallengeType.HuecoHorizontal,
+                xStart = 50f,
+                xEnd = 89f,
+                size = 8.0f,
+                requiredMechanic = "Salto + Dash normal",
+                theoreticalMaxReach = 10.02f
+            }
+        };
 
         private static readonly string[] SUELO_NAMES =
         {
@@ -24,65 +71,65 @@ namespace Peakingu.EditorTools
             "suelo_esq_inf_izq", "suelo_borde_inf", "suelo_esq_inf_der"
         };
 
-        // 40 monedas normales (valor 1) guiando la ruta y formando arcos sobre huecos
+        // 40 monedas normales (valor 1)
         private static readonly Vector3[] NORMAL_COINS =
         {
-            // Tramo inicial (10)
-            new Vector3(-6.0f, -1.2f, 0f),
-            new Vector3(-4.0f,  0.8f, 0f),
-            new Vector3(-2.5f,  1.2f, 0f),
-            new Vector3(-1.0f,  0.8f, 0f),
-            new Vector3( 0.8f, -1.2f, 0f),
-            new Vector3( 2.5f,  0.8f, 0f),
-            new Vector3( 3.5f,  1.2f, 0f),
-            new Vector3( 4.5f,  0.8f, 0f),
-            new Vector3( 6.5f, -1.2f, 0f),
-            new Vector3( 9.5f, -1.2f, 0f),
+            // Acto 1: Enseñar (11)
+            new Vector3(-8.5f, -1.2f, 0f),
+            new Vector3(-6.5f,  0.8f, 0f),
+            new Vector3(-5.5f,  0.8f, 0f),
+            new Vector3(-4.5f,  0.8f, 0f),
+            new Vector3(-2.5f, -1.2f, 0f),
+            new Vector3( 1.0f, -1.2f, 0f),
+            // Arco sobre Hueco 1 (x=4..10)
+            new Vector3( 4.5f, -0.3f, 0f),
+            new Vector3( 6.0f,  0.3f, 0f),
+            new Vector3( 7.5f,  0.5f, 0f),
+            new Vector3( 9.0f,  0.3f, 0f),
+            new Vector3(10.5f, -0.3f, 0f),
 
-            // Arco sobre el hueco obligatorio de Dash x=12..18 (5)
-            new Vector3(12.2f, -0.3f, 0f),
-            new Vector3(13.6f,  0.4f, 0f),
-            new Vector3(15.0f,  0.6f, 0f),
-            new Vector3(16.4f,  0.4f, 0f),
-            new Vector3(17.8f, -0.3f, 0f),
+            // Acto 2: Practicar (15)
+            new Vector3(12.5f, -1.2f, 0f),
+            new Vector3(15.5f, -1.2f, 0f),
+            // Arco sobre Hueco 2 (x=17..24)
+            new Vector3(18.0f, -0.2f, 0f),
+            new Vector3(20.0f,  0.5f, 0f),
+            new Vector3(22.0f,  0.5f, 0f),
+            new Vector3(24.0f, -0.2f, 0f),
+            // Línea de monedas en plataforma 9u para premiar dash en suelo
+            new Vector3(26.0f, -1.2f, 0f),
+            new Vector3(27.5f, -1.2f, 0f),
+            new Vector3(29.0f, -1.2f, 0f),
+            new Vector3(30.5f, -1.2f, 0f),
+            new Vector3(32.0f, -1.2f, 0f),
+            // Arco sobre Hueco 3 (x=34..41)
+            new Vector3(36.0f,  0.2f, 0f),
+            new Vector3(37.5f,  0.9f, 0f),
+            new Vector3(39.5f,  0.9f, 0f),
+            new Vector3(41.5f,  0.2f, 0f),
 
-            // Post-dash hacia plataforma media (9)
-            new Vector3(19.5f, -1.2f, 0f),
-            new Vector3(22.5f, -1.2f, 0f),
-            new Vector3(23.5f,  0.4f, 0f),
-            new Vector3(25.0f,  2.8f, 0f),
-            new Vector3(27.5f,  2.8f, 0f),
-            new Vector3(29.2f, -1.2f, 0f),
-            new Vector3(30.0f, -1.2f, 0f),
-            new Vector3(30.6f, -0.4f, 0f),
-            new Vector3(31.5f,  0.8f, 0f),
-
-            // Tramo medio y Checkpoint 2 (8)
-            new Vector3(34.5f,  0.8f, 0f),
-            new Vector3(36.2f, -0.2f, 0f),
-            new Vector3(36.8f, -1.2f, 0f),
-            new Vector3(37.5f, -1.2f, 0f),
-            new Vector3(39.2f,  0.8f, 0f),
-            new Vector3(40.5f,  1.2f, 0f),
-            new Vector3(41.8f,  0.8f, 0f),
-            new Vector3(39.5f,  2.8f, 0f),
-
-            // Recta final hacia LevelGoal (8)
-            new Vector3(43.2f, -1.2f, 0f),
-            new Vector3(44.0f, -1.2f, 0f),
-            new Vector3(44.8f, -1.2f, 0f),
-            new Vector3(45.6f, -1.2f, 0f),
-            new Vector3(43.5f,  0.1f, 0f),
-            new Vector3(44.5f,  0.4f, 0f),
-            new Vector3(45.5f,  0.1f, 0f),
-            new Vector3(46.3f, -1.2f, 0f),
+            // Acto 3: Examen (14)
+            new Vector3(46.0f, -0.2f, 0f),
+            new Vector3(48.0f, -0.2f, 0f),
+            new Vector3(51.5f,  0.8f, 0f),
+            new Vector3(53.5f,  1.2f, 0f),
+            new Vector3(55.5f,  0.8f, 0f),
+            new Vector3(59.0f, -0.2f, 0f),
+            new Vector3(63.0f, -0.2f, 0f),
+            new Vector3(67.5f,  0.8f, 0f),
+            new Vector3(69.5f,  1.2f, 0f),
+            new Vector3(71.5f,  0.8f, 0f),
+            new Vector3(75.5f, -0.2f, 0f),
+            new Vector3(79.5f, -0.2f, 0f),
+            new Vector3(84.5f,  0.9f, 0f),
+            new Vector3(87.0f,  0.9f, 0f),
         };
 
-        // 2 monedas secretas (valor 5 c/u = 10) en la ruta elevada opcional
+        // 2 monedas secretas (valor 5 c/u = 10) en ruta elevada sobre plataforma firme x=25..33
         private static readonly Vector3[] SECRET_COINS =
         {
-            new Vector3(31.5f, 3.6f, 0f),
-            new Vector3(36.5f, 3.2f, 0f),
+            new Vector3(30.0f, 3.8f, 0f),
+            new Vector3(34.0f, 3.2f, 0f),
         };
 
         [MenuItem("Tools/Peakingu/Construir Nivel 1 (Tutorial)")]
@@ -98,17 +145,25 @@ namespace Peakingu.EditorTools
 
                 var scene = EditorSceneManager.OpenScene(SCENE_PATH, OpenSceneMode.Single);
 
+                var player = GameObject.FindWithTag("Player");
+                if (player != null)
+                {
+                    player.transform.position = new Vector3(-11.0f, -1.0f, 0f);
+                    EditorUtility.SetDirty(player);
+                }
+
                 BuildTilemaps();
                 RebuildCoins();
                 RebuildCheckpoints();
                 SetupMerchantAndSign();
                 SetupGoal();
+                SetupCameraAndBounds();
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
                 AssetDatabase.SaveAssets();
 
-                Debug.Log("[Nivel1SceneBuilder] SUCCESS: Nivel 1 reconstruido (hueco dash 7u, ruta alternativa con 2 Coin_Secret, 40 monedas normales, 2 checkpoints, cartel y mercader en x=8.5).");
+                Debug.Log("[Nivel1SceneBuilder] SUCCESS: Nivel 1 (3 actos: Enseñar/Practicar/Examen, 40 monedas + 2 secretas, 3 checkpoints).");
             }
             catch (System.Exception ex)
             {
@@ -123,6 +178,9 @@ namespace Peakingu.EditorTools
             {
                 sueloTiles[i] = AssetDatabase.LoadAssetAtPath<Tile>($"{TILES_DIR}/{SUELO_NAMES[i]}.asset");
             }
+
+            var iceTile = AssetDatabase.LoadAssetAtPath<TileBase>(ICE_TILE_PATH);
+            var iceMat = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(ICE_PHYSICS_MAT_PATH);
 
             var groundObj = GameObject.Find("Grid/Ground") ?? GameObject.Find("Ground");
             var iceObj = GameObject.Find("Grid/Ice") ?? GameObject.Find("Ice");
@@ -142,38 +200,54 @@ namespace Peakingu.EditorTools
 
             if (tmGround != null)
             {
-                // Suelo inicial: x=-15..11 (y=-4..-3, superficie -2.0). Despegue de dash: x=7..11 (5u >= 3u)
-                Build2RowPlatform(tmGround, sueloTiles, -15, 11, -3);
+                // Acto 1 (Enseñar): x=-15..3 (sup -2.0), escalón simple -7..-4 (sup 0.0)
+                Build2RowPlatform(tmGround, sueloTiles, -15, 3, -3);
+                Build2RowPlatform(tmGround, sueloTiles, -7, -4, -1);
 
-                // Hueco obligatorio de Dash: x=12..18 (7 unidades exactas, imposible solo saltando 6.27u)
+                // Hueco 1 (7.0u): x=4..10
 
-                // Suelo tras el hueco: x=19..50 (y=-4..-3, superficie -2.0). Aterrizaje: x=19..24 (6u >= 3u)
-                Build2RowPlatform(tmGround, sueloTiles, 19, 50, -3);
+                // Aterrizaje Hueco 1 + despegue Hueco 2: x=11..16 (6u >= 4u, sup -2.0)
+                Build2RowPlatform(tmGround, sueloTiles, 11, 16, -3);
 
-                // Ruta principal: escalones suaves <= 2.0u (sin botas)
-                Build2RowPlatform(tmGround, sueloTiles, -5, -1, -1); // sup 0.0
-                Build2RowPlatform(tmGround, sueloTiles,  2,  5, -1); // sup 0.0
-                Build2RowPlatform(tmGround, sueloTiles, 24, 28, -1); // sup 0.0
-                Build2RowPlatform(tmGround, sueloTiles, 31, 35, -1); // sup 0.0
-                Build2RowPlatform(tmGround, sueloTiles, 38, 42, -1); // sup 0.0
+                // Hueco 2 (8.0u): x=17..24
 
-                // Ruta alternativa elevada (opcional: salto + dash en el aire, cae a ruta principal si fallas)
-                Build2RowPlatform(tmGround, sueloTiles, 25, 27, 1); // sup 2.0 (+2.0u desde sup 0.0)
-                Build2RowPlatform(tmGround, sueloTiles, 35, 38, 1); // sup 2.0 (hueco 7u en el aire: x=28..34)
+                // Plataforma 9u (>=8u cooldown) con línea de monedas: x=25..33 (sup -2.0)
+                Build2RowPlatform(tmGround, sueloTiles, 25, 33, -3);
+
+                // Ruta alternativa elevada sobre x=25..33 (si cae, aterriza en suelo x=25..33)
+                Build2RowPlatform(tmGround, sueloTiles, 24, 26,  1); // sup 2.0 (acceso por escalón x=21..22? No, salto desde x=25 + plataforma intermedia x=24..26)
+                Build2RowPlatform(tmGround, sueloTiles, 22, 23, -1); // sup 0.0 (escalón +2u desde x=25)
+                Build2RowPlatform(tmGround, sueloTiles, 33, 35,  1); // sup 2.0 (dash aéreo x=27..32)
+
+                // Hueco 3 (8.0u): x=34..41 -> aterriza +1.0u más alto en x=42..49 (8u)
+                Build2RowPlatform(tmGround, sueloTiles, 42, 49, -2); // sup -1.0
+
+                // Acto 3 (Examen): secuencia 3 huecos (8.0u) con plataformas 8u entre ellos
+                // Hueco E1: x=50..57 -> Plat E1: x=58..65 (8u)
+                Build2RowPlatform(tmGround, sueloTiles, 58, 65, -2); // sup -1.0
+                // Hueco E2: x=66..73 -> Plat E2: x=74..81 (8u)
+                Build2RowPlatform(tmGround, sueloTiles, 74, 81, -2); // sup -1.0
+                // Hueco E3: x=82..89 -> Borde final: x=90..94 (5u)
+                Build2RowPlatform(tmGround, sueloTiles, 90, 94, -2); // sup -1.0
             }
 
-            // Decoración con pinos y rocas en el nivel y ruta alternativa
-            if (tmDecor != null)
+            // Hielo en 1-2 tramos opcionales (encima de superficie segura)
+            if (tmIce != null && iceTile != null)
             {
-                var pino1 = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemaps/Tiles/Decor/pino_01.asset");
-                var pino2 = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemaps/Tiles/Decor/pino_02.asset");
-                var roca1 = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemaps/Tiles/Decor/roca_01.asset");
-                if (pino1 != null) tmDecor.SetTile(new Vector3Int(-12, -2, 0), pino1);
-                if (roca1 != null) tmDecor.SetTile(new Vector3Int(1, -2, 0), roca1);
-                if (pino2 != null) tmDecor.SetTile(new Vector3Int(26, 2, 0), pino2);
-                if (roca1 != null) tmDecor.SetTile(new Vector3Int(37, 2, 0), roca1);
-                if (pino1 != null) tmDecor.SetTile(new Vector3Int(49, -2, 0), pino1);
-                EditorUtility.SetDirty(tmDecor);
+                for (int x = 60; x <= 62; x++)
+                {
+                    tmIce.SetTile(new Vector3Int(x, -2, 0), iceTile);
+                }
+            }
+
+            if (iceObj != null && iceMat != null)
+            {
+                var iceTmCol = iceObj.GetComponent<TilemapCollider2D>();
+                if (iceTmCol != null) iceTmCol.sharedMaterial = iceMat;
+                var iceComp = iceObj.GetComponent<CompositeCollider2D>();
+                if (iceComp != null) iceComp.sharedMaterial = iceMat;
+                var iceRb = iceObj.GetComponent<Rigidbody2D>();
+                if (iceRb != null) iceRb.sharedMaterial = iceMat;
             }
 
             RefreshTilemapAndCollider(groundObj, tmGround);
@@ -253,8 +327,9 @@ namespace Peakingu.EditorTools
             var container = new GameObject("Checkpoints_Container");
             Vector3[] positions =
             {
-                new Vector3(21.0f, -1.05f, 0f), // CP1: después del hueco de Dash
-                new Vector3(33.0f,  0.95f, 0f), // CP2: ~60% del nivel
+                new Vector3(13.5f, -1.05f, 0f), // CP1: tras Hueco 1
+                new Vector3(29.5f, -1.05f, 0f), // CP2: tras Hueco 2 (16u de CP1)
+                new Vector3(44.5f, -0.05f, 0f), // CP3: tras Hueco 3 (15u de CP2)
             };
 
             for (int i = 0; i < positions.Length; i++)
@@ -270,7 +345,7 @@ namespace Peakingu.EditorTools
             var merchant = Object.FindAnyObjectByType<MerchantNPC>(FindObjectsInactive.Include);
             if (merchant != null)
             {
-                merchant.transform.position = new Vector3(8.5f, -2.0f, 0f);
+                merchant.transform.position = new Vector3(-0.5f, -2.0f, 0f);
                 EditorUtility.SetDirty(merchant.gameObject);
             }
 
@@ -282,7 +357,7 @@ namespace Peakingu.EditorTools
             {
                 var cartel = (GameObject)PrefabUtility.InstantiatePrefab(cartelPrefab);
                 cartel.name = "Cartel_Dash";
-                cartel.transform.position = new Vector3(10.3f, -2.0f, 0f);
+                cartel.transform.position = new Vector3(2.2f, -2.0f, 0f);
                 var sign = cartel.GetComponent<SignPost>();
                 if (sign != null)
                 {
@@ -297,9 +372,55 @@ namespace Peakingu.EditorTools
             var level1Data = AssetDatabase.LoadAssetAtPath<LevelData>(LEVEL_DATA_PATH);
             if (goal != null)
             {
-                goal.transform.position = new Vector3(47.5f, -0.55f, 0f);
+                goal.transform.position = new Vector3(92.5f, 0.45f, 0f);
                 if (level1Data != null) goal.Configure(level1Data);
                 EditorUtility.SetDirty(goal.gameObject);
+            }
+        }
+
+        private static void SetupCameraAndBounds()
+        {
+            var confinerObj = GameObject.Find("CameraConfiner_Level1") ?? GameObject.Find("CameraConfiner");
+            if (confinerObj != null)
+            {
+                var poly = confinerObj.GetComponent<PolygonCollider2D>();
+                if (poly != null)
+                {
+                    poly.points = new[]
+                    {
+                        new Vector2(-18f, -6f),
+                        new Vector2( 98f, -6f),
+                        new Vector2( 98f, 18f),
+                        new Vector2(-18f, 18f),
+                    };
+                    EditorUtility.SetDirty(poly);
+                }
+
+                var cmCam = Object.FindAnyObjectByType<CinemachineConfiner2D>();
+                if (cmCam != null)
+                {
+                    cmCam.InvalidateBoundingShapeCache();
+                    EditorUtility.SetDirty(cmCam);
+                }
+            }
+
+            var killZone = GameObject.Find("KillZone");
+            if (killZone != null)
+            {
+                killZone.transform.position = new Vector3(40f, -10f, 0f);
+                var box = killZone.GetComponent<BoxCollider2D>();
+                if (box != null) box.size = new Vector2(160f, 4f);
+                EditorUtility.SetDirty(killZone);
+            }
+
+            var bg = GameObject.Find("Background_Mountains");
+            if (bg != null)
+            {
+                bg.transform.position = new Vector3(7.0f, 0f, 5f);
+                bg.transform.localScale = new Vector3(1.55f, 1.55f, 1f);
+                var parallax = bg.GetComponent<ParallaxBackground>() ?? bg.AddComponent<ParallaxBackground>();
+                parallax.Configure(0.70f, 0.85f, Camera.main != null ? Camera.main.transform : null);
+                EditorUtility.SetDirty(bg);
             }
         }
     }

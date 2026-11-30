@@ -53,7 +53,7 @@ namespace Peakingu.Editor
             Debug.Log("[Peakingu] Tags, Layers, Sorting Layers y Matriz 2D configurados exitosamente.");
         }
 
-        [MenuItem("Tools/Peakingu/2. Reparar y Poblar Escenas (Menu, Nivel1, Cueva)")]
+        [MenuItem("Tools/Peakingu/[OBSOLETO] 2. Reparar y Poblar Escenas (Menu, Nivel1, Cueva)")]
         public static void SetupScenesWithURP2D()
         {
             CreateOrUpdateScene("Assets/Scenes/Menu.unity", "[Scene] Menu Principal");
@@ -125,7 +125,7 @@ namespace Peakingu.Editor
             Debug.Log("[Peakingu] Prefab Pingu actualizado en Assets/Prefabs/Pingu.prefab.");
         }
 
-        [MenuItem("Tools/Peakingu/5. Configurar Nivel 1 (Tilemap y Cinemachine 2D)")]
+        [MenuItem("Tools/Peakingu/[OBSOLETO] 5. Configurar Nivel 1 (Tilemap y Cinemachine 2D)")]
         public static void SetupLevel1EnvironmentAndCamera()
         {
             var scene = EditorSceneManager.OpenScene("Assets/Scenes/Nivel1.unity", OpenSceneMode.Single);
@@ -1328,7 +1328,7 @@ namespace Peakingu.Editor
             tmpDesc.alignment = TextAlignmentOptions.MidlineRight;
         }
 
-        [MenuItem("Tools/Peakingu/12. Ejecutar Configuracion Completa de Peakingu")]
+        [MenuItem("Tools/Peakingu/[OBSOLETO] 12. Ejecutar Configuracion Completa de Peakingu")]
         public static void RunFullPipeline()
         {
             SetupProjectSettings();

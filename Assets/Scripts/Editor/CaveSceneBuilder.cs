@@ -12,7 +12,7 @@ namespace Peakingu.EditorTools
 {
     public static class CaveSceneBuilder
     {
-        [MenuItem("Tools/Peakingu/14. Configurar Escena Cueva (Hielo, Estalactitas, Luces 2D)")]
+        [MenuItem("Tools/Peakingu/[OBSOLETO] 14. Configurar Escena Cueva (Hielo, Estalactitas, Luces 2D)")]
         public static void BuildCaveScene()
         {
             try

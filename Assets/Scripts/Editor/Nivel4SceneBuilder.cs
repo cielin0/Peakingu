@@ -20,7 +20,70 @@ namespace Peakingu.EditorTools
         private const string GRAPPLE_PREFAB_PATH = "Assets/Prefabs/GrapplePoint.prefab";
         private const string STALACTITE_PREFAB_PATH = "Assets/Prefabs/Stalactite.prefab";
         private const string CARTEL_PREFAB_PATH = "Assets/Prefabs/Cartel.prefab";
-        private const string GOAL_PREFAB_PATH = "Assets/Prefabs/LevelGoal.prefab";
+
+        public static readonly ChallengeSpec[] MandatoryChallenges =
+        {
+            new ChallengeSpec
+            {
+                name = "Acto 1 (Enseñar): Hueco Hidrodash 19.0u",
+                type = ChallengeType.HuecoHorizontal,
+                xStart = 1f,
+                xEnd = 20f,
+                size = 19.0f,
+                requiredMechanic = "Hidrodash (2 dashes en 1 salto)",
+                theoreticalMaxReach = 22.0f
+            },
+            new ChallengeSpec
+            {
+                name = "Acto 2 (Practicar): Subida Doble Salto 7.0u",
+                type = ChallengeType.EscalonVertical,
+                xStart = 28f,
+                xEnd = 33f,
+                size = 7.0f,
+                requiredMechanic = "Jet-Boots (doble salto)",
+                theoreticalMaxReach = 9.44f
+            },
+            new ChallengeSpec
+            {
+                name = "Acto 2 (Practicar): Abismo Gancho 22.0u",
+                type = ChallengeType.SeccionGanchoHorizontal,
+                xStart = 39f,
+                xEnd = 61f,
+                size = 22.0f,
+                requiredMechanic = "Mano con Gancho (3 anclajes)",
+                theoreticalMaxReach = 25.0f
+            },
+            new ChallengeSpec
+            {
+                name = "Acto 2 (Practicar): Hueco Hidrodash 19.0u",
+                type = ChallengeType.HuecoHorizontal,
+                xStart = 75f,
+                xEnd = 94f,
+                size = 19.0f,
+                requiredMechanic = "Hidrodash (2 dashes)",
+                theoreticalMaxReach = 22.0f
+            },
+            new ChallengeSpec
+            {
+                name = "Acto 3 (Examen): Gancho 22.0u",
+                type = ChallengeType.SeccionGanchoHorizontal,
+                xStart = 104f,
+                xEnd = 126f,
+                size = 22.0f,
+                requiredMechanic = "Mano con Gancho + Doble Salto",
+                theoreticalMaxReach = 25.0f
+            },
+            new ChallengeSpec
+            {
+                name = "Acto 3 (Examen): Doble Hidrodash 19.0u a hielo estrecho",
+                type = ChallengeType.HuecoHorizontal,
+                xStart = 130f,
+                xEnd = 149f,
+                size = 19.0f,
+                requiredMechanic = "Hidrodash",
+                theoreticalMaxReach = 22.0f
+            }
+        };
 
         private static readonly string[] SUELO_NAMES =
         {
@@ -32,76 +95,70 @@ namespace Peakingu.EditorTools
         // 50 monedas normales en la ruta principal
         private static readonly Vector3[] NORMAL_COINS =
         {
-            // A) Inicio (4)
+            // Acto 1: Inicio + Hueco Hidrodash 19u (10)
             new Vector3(-9.0f, -1.2f, 0f),
-            new Vector3(-7.5f, -1.2f, 0f),
-            new Vector3(-4.0f, -1.2f, 0f),
-            new Vector3(-2.5f, -1.2f, 0f),
+            new Vector3(-3.0f, -1.2f, 0f),
+            new Vector3( 3.0f,  0.5f, 0f),
+            new Vector3( 6.0f,  1.8f, 0f),
+            new Vector3( 9.0f,  2.4f, 0f),
+            new Vector3(12.0f,  2.4f, 0f),
+            new Vector3(15.0f,  1.8f, 0f),
+            new Vector3(18.0f,  0.5f, 0f),
+            new Vector3(21.0f, -1.2f, 0f),
+            new Vector3(25.0f, -1.2f, 0f),
 
-            // B) Desafío Hidrodash 11u x=1..11 (9)
-            new Vector3( 1.5f, -0.5f, 0f),
-            new Vector3( 3.2f,  0.2f, 0f),
-            new Vector3( 5.0f,  0.6f, 0f),
-            new Vector3( 6.8f,  0.6f, 0f),
-            new Vector3( 8.6f,  0.2f, 0f),
-            new Vector3(10.5f, -0.5f, 0f),
-            new Vector3(12.5f, -1.2f, 0f),
-            new Vector3(14.0f, -1.2f, 0f),
-            new Vector3(17.0f, -1.2f, 0f),
+            // Acto 2: Subida + Gancho 22u + Hielo + Hidrodash 19u (23)
+            new Vector3(29.5f,  4.8f, 0f),
+            new Vector3(31.5f,  4.8f, 0f),
+            new Vector3(34.5f, 11.8f, 0f),
+            new Vector3(37.5f, 11.8f, 0f),
+            new Vector3(41.5f, 13.5f, 0f),
+            new Vector3(44.5f, 14.2f, 0f),
+            new Vector3(47.5f, 14.0f, 0f),
+            new Vector3(50.5f, 14.5f, 0f),
+            new Vector3(53.5f, 14.0f, 0f),
+            new Vector3(56.5f, 14.2f, 0f),
+            new Vector3(59.0f, 13.5f, 0f),
+            new Vector3(64.5f, 11.8f, 0f),
+            new Vector3(67.0f, 11.8f, 0f),
+            new Vector3(69.5f, 11.8f, 0f),
+            new Vector3(72.5f, 11.8f, 0f),
+            new Vector3(77.5f, 13.2f, 0f),
+            new Vector3(81.0f, 14.2f, 0f),
+            new Vector3(84.5f, 14.6f, 0f),
+            new Vector3(88.0f, 14.2f, 0f),
+            new Vector3(91.5f, 13.2f, 0f),
+            new Vector3(95.0f, 11.8f, 0f),
+            new Vector3(97.0f, 11.8f, 0f),
+            new Vector3(99.5f, 15.0f, 0f),
 
-            // C) Sección vertical 12u con Gancho (9)
-            new Vector3(20.0f, -1.2f, 0f),
-            new Vector3(21.5f,  1.2f, 0f),
-            new Vector3(23.0f,  3.5f, 0f),
-            new Vector3(24.5f,  5.8f, 0f),
-            new Vector3(26.0f,  5.8f, 0f),
-            new Vector3(27.5f,  8.5f, 0f),
-            new Vector3(29.0f, 10.8f, 0f),
-            new Vector3(30.0f, 10.8f, 0f),
-            new Vector3(32.5f, 10.8f, 0f),
-
-            // D) Plataformas de hielo (10)
-            new Vector3(34.5f, 11.2f, 0f),
-            new Vector3(36.5f, 10.8f, 0f),
-            new Vector3(38.5f, 10.8f, 0f),
-            new Vector3(40.5f, 10.8f, 0f),
-            new Vector3(43.0f, 11.2f, 0f),
-            new Vector3(45.5f,  9.8f, 0f),
-            new Vector3(47.5f,  9.8f, 0f),
-            new Vector3(49.5f,  9.8f, 0f),
-            new Vector3(51.5f, 10.2f, 0f),
-            new Vector3(54.0f,  8.8f, 0f),
-
-            // E) Doble Hidrodash x=58..67 y x=72..81 (12)
-            new Vector3(58.5f,  9.6f, 0f),
-            new Vector3(60.5f, 10.2f, 0f),
-            new Vector3(62.5f, 10.4f, 0f),
-            new Vector3(64.5f, 10.2f, 0f),
-            new Vector3(66.5f,  9.6f, 0f),
-            new Vector3(69.5f,  8.8f, 0f),
-            new Vector3(72.5f,  9.6f, 0f),
-            new Vector3(74.5f, 10.2f, 0f),
-            new Vector3(76.5f, 10.4f, 0f),
-            new Vector3(78.5f, 10.2f, 0f),
-            new Vector3(80.5f,  9.6f, 0f),
-            new Vector3(82.5f,  8.8f, 0f),
-
-            // F) Tramo final hacia la meta (6)
-            new Vector3(85.5f,  8.8f, 0f),
-            new Vector3(87.0f,  9.8f, 0f),
-            new Vector3(88.5f,  9.8f, 0f),
-            new Vector3(91.0f,  9.8f, 0f),
-            new Vector3(92.5f,  9.8f, 0f),
-            new Vector3(93.5f,  9.8f, 0f),
+            // Acto 3: Examen (Saliente 7u -> Gancho 22u -> Hidrodash 19u -> Hielo estrecho) (17)
+            new Vector3(101.5f, 18.8f, 0f),
+            new Vector3(103.0f, 18.8f, 0f),
+            new Vector3(106.5f, 20.5f, 0f),
+            new Vector3(109.5f, 21.2f, 0f),
+            new Vector3(112.5f, 21.0f, 0f),
+            new Vector3(115.5f, 21.5f, 0f),
+            new Vector3(118.5f, 21.0f, 0f),
+            new Vector3(121.5f, 21.2f, 0f),
+            new Vector3(124.0f, 20.5f, 0f),
+            new Vector3(127.5f, 18.8f, 0f),
+            new Vector3(132.5f, 20.0f, 0f),
+            new Vector3(136.0f, 21.0f, 0f),
+            new Vector3(139.5f, 21.4f, 0f),
+            new Vector3(143.0f, 21.0f, 0f),
+            new Vector3(146.5f, 20.0f, 0f),
+            new Vector3(150.0f, 18.8f, 0f),
+            new Vector3(153.0f, 18.8f, 0f),
         };
 
-        // 4 monedas secretas (valor 5 c/u = 20) en ruta alta opcional
+        // 4 monedas secretas (20 valor total) en ruta superior sobre hielo x=62..74
         private static readonly Vector3[] SECRET_COINS =
         {
-            new Vector3(39.0f, 16.2f, 0f),
-            new Vector3(43.0f, 17.0f, 0f),
-            new Vector3(46.5f, 17.0f, 0f),
-            new Vector3(50.0f, 16.2f, 0f),
+            new Vector3(64.0f, 17.5f, 0f),
+            new Vector3(67.5f, 18.5f, 0f),
+            new Vector3(70.5f, 18.5f, 0f),
+            new Vector3(73.5f, 17.5f, 0f),
         };
 
         [MenuItem("Tools/Peakingu/Construir Nivel 4 (Pico Escarpado)")]
@@ -120,7 +177,6 @@ namespace Peakingu.EditorTools
                 var root = GameObject.Find("[Scene] Nivel 1");
                 if (root != null) root.name = "[Scene] Nivel 4: Pico Escarpado";
 
-                // 1. Pingu y Mercader al inicio
                 var player = GameObject.FindWithTag("Player");
                 if (player != null)
                 {
@@ -135,25 +191,20 @@ namespace Peakingu.EditorTools
                     EditorUtility.SetDirty(merchant.gameObject);
                 }
 
-                // 2. Tilemaps (Ground + Ice)
                 BuildTilemaps();
-
-                // 3. GrapplePoints, Estalactitas, Monedas, Checkpoints, Carteles, Meta
                 BuildGrapplePoints();
-                BuildStalactites();
+                BuildStalactitesAndIcicles();
                 RebuildCoins();
                 RebuildCheckpoints();
                 BuildSigns();
                 SetupGoal();
-
-                // 4. Cámara, Confiner, KillZone y Fondo atardecer con parallax
                 SetupCameraAndBounds();
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
                 AssetDatabase.SaveAssets();
 
-                Debug.Log("[Nivel4SceneBuilder] SUCCESS: Nivel 4 'Pico Escarpado' construido (~111u, 50 monedas + 4 secretas, 4 checkpoints, doble Hidrodash, sección vertical 12u).");
+                Debug.Log("[Nivel4SceneBuilder] SUCCESS: Nivel 4 (3 actos, Hidrodash protagonista, 50 monedas + 4 secretas, 5 checkpoints, 6 estalactitas).");
             }
             catch (System.Exception ex)
             {
@@ -190,38 +241,35 @@ namespace Peakingu.EditorTools
 
             if (tmGround != null)
             {
-                // A) Inicio con Mercader: x=-15..0 (sup -2.0)
+                // Acto 1: Inicio x=-15..0 (sup -2.0) -> Hueco Hidrodash 19u (x=1..19) -> Aterrizaje x=20..27
                 Build2RowPlatform(tmGround, sueloTiles, -15, 0, -3);
+                Build2RowPlatform(tmGround, sueloTiles, 20, 27, -3);
 
-                // B) Desafío obligatorio 1 (Hidrodash): hueco x=1..11 (11.0u) -> aterrizaje x=12..18 (sup -2.0)
-                Build2RowPlatform(tmGround, sueloTiles, 12, 18, -3);
+                // Acto 2: Subida Doble Salto (6u + 7u) -> Abismo Gancho 22u (x=39..60) -> Hielo -> Hidrodash 19u (x=75..93)
+                Build2RowPlatform(tmGround, sueloTiles, 28, 32,  3); // sup 4.0 (+6u)
+                Build2RowPlatform(tmGround, sueloTiles, 33, 38, 10); // sup 11.0 (+7u)
+                Build2RowPlatform(tmGround, sueloTiles, 61, 64, 10); // sup 11.0 (aterrizaje gancho)
+                Build2RowPlatform(tmGround, sueloTiles, 71, 74, 10); // sup 11.0 (despegue firme Hidrodash)
+                Build2RowPlatform(tmGround, sueloTiles, 94, 99, 10); // sup 11.0 (aterrizaje Hidrodash)
 
-                // C) Sección vertical ~12u con Gancho
-                Build2RowPlatform(tmGround, sueloTiles, 19, 22, -3); // sup -2.0
-                Build2RowPlatform(tmGround, sueloTiles, 24, 27,  4); // sup 5.0
-                Build2RowPlatform(tmGround, sueloTiles, 28, 33,  9); // sup 10.0
+                // Acto 3 (Examen): Saliente +7u (sup 18.0) -> Gancho 22u (x=104..125) -> Hidrodash 19u (x=130..148) -> Hielo estrecho (3u) -> Meta
+                Build2RowPlatform(tmGround, sueloTiles, 100, 103, 17); // sup 18.0
+                Build2RowPlatform(tmGround, sueloTiles, 126, 129, 17); // sup 18.0
+                Build2RowPlatform(tmGround, sueloTiles, 152, 157, 17); // sup 18.0 (Meta)
 
-                // Despegue D->E (nieve): x=53..57 (sup 8.0)
-                Build2RowPlatform(tmGround, sueloTiles, 53, 57,  7);
+                // Ruta alternativa superior (sobre hielo x=62..74, si cae vuelve a ruta principal)
+                Build2RowPlatform(tmGround, sueloTiles, 63, 65, 15); // sup 16.0
+                Build2RowPlatform(tmGround, sueloTiles, 72, 74, 15); // sup 16.0
 
-                // E) Doble Hidrodash: hueco 1 (x=58..67, 10u) -> plataforma media 4u (x=68..71) -> hueco 2 (x=72..81, 10u) -> aterrizaje (x=82..86)
-                Build2RowPlatform(tmGround, sueloTiles, 68, 71,  7); // sup 8.0
-                Build2RowPlatform(tmGround, sueloTiles, 82, 86,  7); // sup 8.0
-
-                // F) Tramo final y meta
-                Build2RowPlatform(tmGround, sueloTiles, 88, 91,  8); // sup 9.0
-                Build2RowPlatform(tmGround, sueloTiles, 92, 96,  8); // sup 9.0 (Meta)
-
-                // Ruta alternativa alta (Gancho + Hidrodash)
-                Build2RowPlatform(tmGround, sueloTiles, 38, 40, 14); // sup 15.0
-                Build2RowPlatform(tmGround, sueloTiles, 49, 51, 14); // sup 15.0
+                // Soportes superiores para estalactitas
+                Build2RowPlatform(tmGround, sueloTiles, 65, 70, 22);
+                Build2RowPlatform(tmGround, sueloTiles, 111, 118, 25);
             }
 
             if (tmIce != null && iceTile != null)
             {
-                // D) Plataformas de hielo con huecos medianos
-                BuildIcePlatform(tmIce, iceTile, 36, 41, 9); // sup 10.0
-                BuildIcePlatform(tmIce, iceTile, 45, 50, 8); // sup 9.0
+                BuildIcePlatform(tmIce, iceTile, 65, 70, 10);   // Acto 2: hielo bajo estalactitas (6u)
+                BuildIcePlatform(tmIce, iceTile, 149, 151, 17); // Acto 3: hielo estrecho 3u >= 3u
             }
 
             if (iceObj != null && iceMat != null)
@@ -232,16 +280,6 @@ namespace Peakingu.EditorTools
                 if (iceComp != null) iceComp.sharedMaterial = iceMat;
                 var iceRb = iceObj.GetComponent<Rigidbody2D>();
                 if (iceRb != null) iceRb.sharedMaterial = iceMat;
-            }
-
-            if (tmDecor != null)
-            {
-                var pino1 = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemaps/Tiles/Decor/pino_01.asset");
-                var roca1 = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemaps/Tiles/Decor/roca_01.asset");
-                if (pino1 != null) tmDecor.SetTile(new Vector3Int(-13, -2, 0), pino1);
-                if (roca1 != null) tmDecor.SetTile(new Vector3Int(17, -2, 0), roca1);
-                if (pino1 != null) tmDecor.SetTile(new Vector3Int(95, 9, 0), pino1);
-                EditorUtility.SetDirty(tmDecor);
             }
 
             RefreshTilemapAndCollider(groundObj, tmGround);
@@ -296,15 +334,18 @@ namespace Peakingu.EditorTools
             var container = new GameObject("GrapplePoints_Container");
             Vector3[] positions =
             {
-                // C) Sección vertical ~12u (4)
-                new Vector3(21.5f,  3.5f, 0f),
-                new Vector3(24.5f,  7.5f, 0f),
-                new Vector3(27.5f, 11.5f, 0f),
-                new Vector3(30.5f, 13.5f, 0f),
-
-                // Ruta alternativa alta (2)
-                new Vector3(35.5f, 14.5f, 0f),
+                // Acto 2: Abismo Gancho 22u (3 anclajes a 6u <= 8u)
                 new Vector3(44.5f, 16.5f, 0f),
+                new Vector3(50.5f, 17.0f, 0f),
+                new Vector3(56.5f, 16.5f, 0f),
+
+                // Ruta alternativa superior (1)
+                new Vector3(68.5f, 19.8f, 0f),
+
+                // Acto 3: Examen Gancho 22u (3 anclajes a 6u <= 8u)
+                new Vector3(109.5f, 23.5f, 0f),
+                new Vector3(115.5f, 24.0f, 0f),
+                new Vector3(121.5f, 23.5f, 0f),
             };
 
             for (int i = 0; i < positions.Length; i++)
@@ -315,26 +356,48 @@ namespace Peakingu.EditorTools
             }
         }
 
-        private static void BuildStalactites()
+        private static void BuildStalactitesAndIcicles()
         {
             var old = GameObject.Find("Stalactites_Container");
             if (old != null) Object.DestroyImmediate(old);
 
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(STALACTITE_PREFAB_PATH);
-            if (prefab == null) return;
-
-            var container = new GameObject("Stalactites_Container");
-            Vector3[] positions =
+            if (prefab != null)
             {
-                new Vector3(38.5f, 16.8f, 0f),
-                new Vector3(47.5f, 16.8f, 0f),
-            };
+                var container = new GameObject("Stalactites_Container");
+                Vector3[] positions =
+                {
+                    new Vector3( 66.0f, 21.85f, 0f),
+                    new Vector3( 69.0f, 21.85f, 0f),
+                    new Vector3(112.0f, 24.85f, 0f),
+                    new Vector3(114.5f, 24.85f, 0f),
+                    new Vector3(116.5f, 24.85f, 0f),
+                    new Vector3(118.0f, 24.85f, 0f),
+                };
 
-            for (int i = 0; i < positions.Length; i++)
+                for (int i = 0; i < positions.Length; i++)
+                {
+                    var st = (GameObject)PrefabUtility.InstantiatePrefab(prefab, container.transform);
+                    st.name = $"Stalactite_{i + 1}";
+                    st.transform.position = positions[i];
+                }
+            }
+
+            var oldIcicles = GameObject.Find("Icicles_Decor_Container");
+            if (oldIcicles != null) Object.DestroyImmediate(oldIcicles);
+            var icContainer = new GameObject("Icicles_Decor_Container");
+            string[] icNames = { "carambano_01", "carambano_02", "carambano_03", "carambano_04" };
+            for (int i = 0; i < 4; i++)
             {
-                var st = (GameObject)PrefabUtility.InstantiatePrefab(prefab, container.transform);
-                st.name = $"Stalactite_{i + 1}";
-                st.transform.position = positions[i];
+                var sp = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Sprites/Clean/Decor/{icNames[i]}.png");
+                if (sp == null) continue;
+                var obj = new GameObject($"Carambano_{i + 1}");
+                obj.transform.SetParent(icContainer.transform, false);
+                obj.transform.position = new Vector3(65.5f + i * 1.5f, 22.0f, 0f);
+                var sr = obj.AddComponent<SpriteRenderer>();
+                sr.sprite = sp;
+                sr.sortingLayerName = "Environment";
+                sr.sortingOrder = 1;
             }
         }
 
@@ -387,10 +450,11 @@ namespace Peakingu.EditorTools
             var container = new GameObject("Checkpoints_Container");
             Vector3[] positions =
             {
-                new Vector3(15.0f, -1.05f, 0f), // CP1: tras B
-                new Vector3(31.0f, 10.95f, 0f), // CP2: tras C
-                new Vector3(84.0f,  8.95f, 0f), // CP3: tras E
-                new Vector3(89.5f,  9.95f, 0f), // CP4: ~85%
+                new Vector3(23.0f, -1.05f, 0f), // CP1: tras Acto 1
+                new Vector3(36.0f, 11.95f, 0f), // CP2: tras Subida Doble Salto (18.4u de CP1)
+                new Vector3(62.5f, 11.95f, 0f), // CP3: tras Gancho 22u (26.5u <= 28u)
+                new Vector3(73.0f, 11.95f, 0f), // CP4: tras Hielo y antes de Hidrodash 19u (10.5u de CP3)
+                new Vector3(96.5f, 11.95f, 0f), // CP5: tras Hidrodash 19u y antes de Examen (23.5u <= 25u)
             };
 
             for (int i = 0; i < positions.Length; i++)
@@ -414,12 +478,7 @@ namespace Peakingu.EditorTools
             var c1 = (GameObject)PrefabUtility.InstantiatePrefab(cartelPrefab);
             c1.name = "Cartel_Hidrodash";
             c1.transform.position = new Vector3(-1.5f, -2.0f, 0f);
-            c1.GetComponent<SignPost>()?.ConfigureInEditor(c1.GetComponentInChildren<TMPro.TextMeshProUGUI>(true), "F = Hidrodash");
-
-            var c2 = (GameObject)PrefabUtility.InstantiatePrefab(cartelPrefab);
-            c2.name = "Cartel_DobleHidrodash";
-            c2.transform.position = new Vector3(55.5f, 8.0f, 0f);
-            c2.GetComponent<SignPost>()?.ConfigureInEditor(c2.GetComponentInChildren<TMPro.TextMeshProUGUI>(true), "F x2\nHidrodash");
+            c1.GetComponent<SignPost>()?.ConfigureInEditor(c1.GetComponentInChildren<TMPro.TextMeshProUGUI>(true), "F dos veces\nseguidas en el aire");
         }
 
         private static void SetupGoal()
@@ -428,7 +487,7 @@ namespace Peakingu.EditorTools
             var level4Data = AssetDatabase.LoadAssetAtPath<LevelData>(LEVEL_DATA_PATH);
             if (goal != null)
             {
-                goal.transform.position = new Vector3(94.5f, 10.45f, 0f);
+                goal.transform.position = new Vector3(155.5f, 19.45f, 0f);
                 if (level4Data != null) goal.Configure(level4Data);
                 EditorUtility.SetDirty(goal.gameObject);
             }
@@ -439,11 +498,11 @@ namespace Peakingu.EditorTools
             var mainCam = Camera.main;
             if (mainCam != null)
             {
-                mainCam.backgroundColor = new Color(0.16f, 0.12f, 0.24f, 1f); // Atardecer oscuro
+                mainCam.backgroundColor = new Color(0.16f, 0.12f, 0.24f, 1f);
                 EditorUtility.SetDirty(mainCam);
             }
 
-            var confinerObj = GameObject.Find("CameraConfiner_Level1") ?? GameObject.Find("CameraConfiner");
+            var confinerObj = GameObject.Find("CameraConfiner_Level4") ?? GameObject.Find("CameraConfiner_Level1") ?? GameObject.Find("CameraConfiner");
             if (confinerObj != null)
             {
                 confinerObj.name = "CameraConfiner_Level4";
@@ -453,9 +512,9 @@ namespace Peakingu.EditorTools
                     poly.points = new[]
                     {
                         new Vector2(-18f, -6f),
-                        new Vector2(100f, -6f),
-                        new Vector2(100f, 22f),
-                        new Vector2(-18f, 22f),
+                        new Vector2(162f, -6f),
+                        new Vector2(162f, 30f),
+                        new Vector2(-18f, 30f),
                     };
                     EditorUtility.SetDirty(poly);
                 }
@@ -471,21 +530,21 @@ namespace Peakingu.EditorTools
             var killZone = GameObject.Find("KillZone");
             if (killZone != null)
             {
-                killZone.transform.position = new Vector3(40f, -10f, 0f);
+                killZone.transform.position = new Vector3(72f, -10f, 0f);
                 var box = killZone.GetComponent<BoxCollider2D>();
-                if (box != null) box.size = new Vector2(180f, 4f);
+                if (box != null) box.size = new Vector2(220f, 4f);
                 EditorUtility.SetDirty(killZone);
             }
 
             var bg = GameObject.Find("Background_Mountains");
             if (bg != null)
             {
-                bg.transform.position = new Vector3(7.0f, 0.5f, 5f);
-                bg.transform.localScale = new Vector3(1.55f, 1.55f, 1f);
+                bg.transform.position = new Vector3(10.0f, 0.5f, 5f);
+                bg.transform.localScale = new Vector3(1.65f, 1.65f, 1f);
                 var sr = bg.GetComponent<SpriteRenderer>();
-                if (sr != null) sr.color = new Color(0.72f, 0.56f, 0.78f, 1f); // Tinte atardecer más oscuro
+                if (sr != null) sr.color = new Color(0.72f, 0.56f, 0.78f, 1f);
                 var parallax = bg.GetComponent<ParallaxBackground>() ?? bg.AddComponent<ParallaxBackground>();
-                parallax.Configure(0.70f, 0.85f, mainCam != null ? mainCam.transform : null);
+                parallax.Configure(0.80f, 0.85f, mainCam != null ? mainCam.transform : null);
                 EditorUtility.SetDirty(bg);
             }
         }

@@ -18,7 +18,7 @@ namespace Peakingu.EditorTools
             "Assets/Scenes/Nivel5.unity"
         };
 
-        [MenuItem("Tools/Peakingu/22. Reemplazar Plataformas Verdes con Tiles de Invierno")]
+        [MenuItem("Tools/Peakingu/[OBSOLETO] 22. Reemplazar Plataformas Verdes con Tiles de Invierno")]
         public static void ReplaceGreenPlatforms()
         {
             try

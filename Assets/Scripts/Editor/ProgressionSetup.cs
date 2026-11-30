@@ -74,7 +74,7 @@ namespace Peakingu.EditorTools
                 (2, "Ruta Helada",      "Nivel2", 270f, 1.10f, LevelDifficulty.Normal,  20, "Plataformas de hielo resbaladizo y escalones altos. Requiere Jet-Boots.", false, false),
                 (3, "Cueva Glaciar",    "Cueva",  270f, 1.25f, LevelDifficulty.Dificil, 25, "Oscuridad subterránea, hielo pulido y estalactitas. Requiere Mano con Gancho.", false, false),
                 (4, "Pico Escarpado",   "Nivel4", 240f, 1.40f, LevelDifficulty.Experto, 35, "Abismos amplios y cornisas heladas donde el Hidrodash es clave para cruzar.", false, false),
-                (5, "Cima Peakingu",    "Nivel5",  95f, 1.05f, LevelDifficulty.Extremo, 50, "¡La cumbre final! Carrera contrarreloj con todas las mejoras para salvar el pescado antes de que se queme.", false, true),
+                (5, "Cima Peakingu",    "Nivel5", 130f, 1.00f, LevelDifficulty.Extremo, 50, "¡La cumbre final! Carrera contrarreloj con todas las mejoras para salvar el pescado antes de que se queme.", false, true),
             };
 
             List<LevelData> list = new List<LevelData>();
