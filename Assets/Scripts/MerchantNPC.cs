@@ -112,16 +112,20 @@ namespace Peakingu
 
         public void Interact()
         {
-            if (ShopManager.Instance == null)
+            ShopManager shop = ShopManager.Instance != null
+                ? ShopManager.Instance
+                : GetComponentInChildren<ShopManager>(true);
+
+            if (shop == null)
             {
-                Debug.LogWarning("[MerchantNPC] No se encontró una instancia de ShopManager.");
+                Debug.LogWarning("[MerchantNPC] No se encontró una instancia de ShopManager en la escena.");
                 return;
             }
 
-            if (ShopManager.Instance.IsOpen)
+            if (shop.IsOpen)
             {
                 // Si la tienda ya está abierta, presionar E la cierra
-                ShopManager.Instance.CloseShop();
+                shop.CloseShop();
             }
             else
             {
@@ -131,7 +135,7 @@ namespace Peakingu
                     AudioSource.PlayClipAtPoint(greetingSfx, transform.position);
                 }
 
-                ShopManager.Instance.OpenShop(this);
+                shop.OpenShop(this);
             }
         }
 

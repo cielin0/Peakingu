@@ -111,7 +111,8 @@ namespace Peakingu
                 Instantiate(collectEffectPrefab, transform.position, Quaternion.identity);
             }
 
-            // Destruir el objeto de la moneda
+            // Ocultar y destruir el objeto de la moneda de inmediato para evitar doble recolección
+            gameObject.SetActive(false);
             Destroy(gameObject);
         }
     }

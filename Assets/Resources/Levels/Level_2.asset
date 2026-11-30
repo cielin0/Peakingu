@@ -15,11 +15,12 @@ MonoBehaviour:
   levelNumber: 2
   levelName: Ruta Helada
   sceneName: Nivel2
-  description: "El suelo es m\xE1s resbaladizo. Plataformas flotantes y desniveles mayores hacia la cueva."
-  timeLimit: 210
+  description: Plataformas de hielo resbaladizo y escalones altos. Requiere Jet-Boots.
+  timeLimit: 270
   timeSpeed: 1.1
   difficulty: 1
   coinReward: 20
   nextLevelData: {fileID: 11400000, guid: d0c5ed10470d3ce458c6a60fdb8f4d2d, type: 2}
   nextSceneName: Cueva
   isFinalLevel: 0
+  burnFishInsteadOfGameOver: 0

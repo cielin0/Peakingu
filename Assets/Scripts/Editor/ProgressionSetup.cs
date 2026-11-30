@@ -70,11 +70,11 @@ namespace Peakingu.EditorTools
 
             var configs = new (int num, string name, string scene, float time, float speed, LevelDifficulty diff, int reward, string desc, bool isFinal, bool burnFish)[]
             {
-                (1, "Laderas Bajas",    "Nivel1", 240f, 1.00f, LevelDifficulty.Facil,   15, "Aprende el movimiento básico, salto y recolección de monedas en la ladera nevada.", false, false),
-                (2, "Ruta Helada",      "Nivel2", 210f, 1.10f, LevelDifficulty.Normal,  20, "El suelo es más resbaladizo. Plataformas flotantes y desniveles mayores hacia la cueva.", false, false),
-                (3, "Cueva Glaciar",    "Cueva",  180f, 1.25f, LevelDifficulty.Dificil, 25, "Oscuridad subterránea, hielo pulido y estalactitas que se desprenden al pasar.", false, false),
-                (4, "Pico Escarpado",   "Nivel4", 150f, 1.40f, LevelDifficulty.Experto, 35, "Grietas profundas y ascenso vertical donde el Gancho Cyborg es clave para avanzar.", false, false),
-                (5, "Cima Peakingu",    "Nivel5", 120f, 1.60f, LevelDifficulty.Extremo, 50, "¡La cumbre final! Carrera contrarreloj para salvar el pescado antes de que se queme en el horno.", false, true),
+                (1, "Laderas Bajas",    "Nivel1", 300f, 1.00f, LevelDifficulty.Facil,   15, "Aprende el movimiento básico, salto y dash base en la ladera nevada (sin compra obligatoria).", false, false),
+                (2, "Ruta Helada",      "Nivel2", 270f, 1.10f, LevelDifficulty.Normal,  20, "Plataformas de hielo resbaladizo y escalones altos. Requiere Jet-Boots.", false, false),
+                (3, "Cueva Glaciar",    "Cueva",  270f, 1.25f, LevelDifficulty.Dificil, 25, "Oscuridad subterránea, hielo pulido y estalactitas. Requiere Mano con Gancho.", false, false),
+                (4, "Pico Escarpado",   "Nivel4", 240f, 1.40f, LevelDifficulty.Experto, 35, "Abismos amplios y cornisas heladas donde el Hidrodash es clave para cruzar.", false, false),
+                (5, "Cima Peakingu",    "Nivel5",  95f, 1.05f, LevelDifficulty.Extremo, 50, "¡La cumbre final! Carrera contrarreloj con todas las mejoras para salvar el pescado antes de que se queme.", false, true),
             };
 
             List<LevelData> list = new List<LevelData>();

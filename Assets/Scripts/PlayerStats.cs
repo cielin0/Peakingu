@@ -16,17 +16,17 @@ namespace Peakingu
         public static PlayerStats Instance { get; private set; }
 
         [Header("Mejoras de Habilidad (Sin Inventario - Pasivas Permanentes)")]
-        [Tooltip("Mano con Gancho Cyborg (Costo: 30). Permite anclarse y escalar con gancho.")]
-        public bool hasGrapplingHook = false;
-
-        [Tooltip("Propulsores de Salto / Jet-Boots (Costo: 20). Incrementa salto y otorga doble salto.")]
+        [Tooltip("Propulsores de Salto / Jet-Boots (Costo: 25). Incrementa salto y otorga doble salto.")]
         public bool hasJetBoots = false;
 
-        [Tooltip("Guantes Antideslizantes (Costo: 15). Reduce la inercia y deslizamiento en hielo.")]
-        public bool hasAntiSlipGloves = false;
+        [Tooltip("Mano con Gancho Cyborg (Costo: 45). Permite anclarse y escalar con gancho.")]
+        public bool hasGrapplingHook = false;
 
-        [Tooltip("Módulo de Dash Mejorado / Hidrodash (Costo: 25). Reduce el cooldown y alarga el dash.")]
+        [Tooltip("Módulo de Dash Mejorado / Hidrodash (Costo: 45). Reduce el cooldown y alarga el dash.")]
         public bool hasHydrodash = false;
+
+        [Tooltip("Guantes Antideslizantes (Costo: 25). Reduce la inercia y deslizamiento en hielo.")]
+        public bool hasAntiSlipGloves = false;
 
         // Eventos públicos
         public static event Action<UpgradeType> OnUpgradeUnlocked;
@@ -60,6 +60,39 @@ namespace Peakingu
                 UpgradeType.Hydrodash => hasHydrodash,
                 _ => false
             };
+        }
+
+        /// <summary>
+        /// Orden obligatorio de compra: Jet-Boots → Gancho → Hidrodash → Guantes.
+        /// </summary>
+        public static UpgradeType? GetPrerequisite(UpgradeType upgrade)
+        {
+            return upgrade switch
+            {
+                UpgradeType.JetBoots => null,
+                UpgradeType.GrapplingHook => UpgradeType.JetBoots,
+                UpgradeType.Hydrodash => UpgradeType.GrapplingHook,
+                UpgradeType.AntiSlipGloves => UpgradeType.Hydrodash,
+                _ => null
+            };
+        }
+
+        public static string GetUpgradeDisplayName(UpgradeType upgrade)
+        {
+            return upgrade switch
+            {
+                UpgradeType.JetBoots => "Jet-Boots",
+                UpgradeType.GrapplingHook => "Mano con Gancho",
+                UpgradeType.Hydrodash => "Hidrodash",
+                UpgradeType.AntiSlipGloves => "Guantes",
+                _ => upgrade.ToString()
+            };
+        }
+
+        public bool HasPrerequisite(UpgradeType upgrade)
+        {
+            var prereq = GetPrerequisite(upgrade);
+            return !prereq.HasValue || HasUpgrade(prereq.Value);
         }
 
         public void UnlockUpgrade(UpgradeType upgrade)

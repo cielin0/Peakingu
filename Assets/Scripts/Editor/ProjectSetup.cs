@@ -1352,7 +1352,8 @@ namespace Peakingu.Editor
 
             var font = Peakingu.EditorTools.PixelFontSetup.GetBodyFont();
             var titleFont = Peakingu.EditorTools.PixelFontSetup.GetTitleFont();
-            var buttonBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Button_Bg.png");
+            var buttonBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Button_Menu.png");
+            if (buttonBg == null) buttonBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Button_Bg.png");
             var panelBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Panel_Bg.png");
 
             // 1. Asegurar que GameManager tenga PlayerStats (sin duplicados)
@@ -1436,11 +1437,10 @@ namespace Peakingu.Editor
             rtTitle.sizeDelta = new Vector2(800f, 60f);
 
             var tmpTitle = titleObj.AddComponent<TextMeshProUGUI>();
-            if (font != null) tmpTitle.font = font;
+            if (titleFont != null) tmpTitle.font = titleFont;
             tmpTitle.text = "TIENDA DEL MERCADER CYBORG";
-            tmpTitle.fontSize = 38f;
-            tmpTitle.fontStyle = FontStyles.Bold;
-            tmpTitle.color = new Color(0.25f, 0.85f, 1f);
+            tmpTitle.fontSize = 26f;
+            tmpTitle.color = new Color(0.36f, 0.88f, 0.90f);
             tmpTitle.alignment = TextAlignmentOptions.Center;
 
             // Balance
@@ -1479,33 +1479,30 @@ namespace Peakingu.Editor
             vLayout.childForceExpandWidth = false;
             vLayout.childForceExpandHeight = false;
 
-            // 1. Gancho (30)
-            var (btnHook, txtHook) = CreateShopItemRow(
-                itemsContainer.transform, "Item_Gancho", "Mano con Gancho Cyborg",
-                "Permite anclarse y escalar abismos con gancho mecánico.", 30, buttonBg, font
-            );
-            UnityEditor.Events.UnityEventTools.AddPersistentListener(btnHook.onClick, shopManager.BuyGrapplingHook);
-
-            // 2. Jet-Boots (20)
+            // Orden obligatorio: 1. Jet-Boots (25) → 2. Gancho (45) → 3. Hidrodash (45) → 4. Guantes (25)
             var (btnBoots, txtBoots) = CreateShopItemRow(
-                itemsContainer.transform, "Item_JetBoots", "Propulsores de Salto (Jet-Boots)",
-                "Incrementa la altura del salto y otorga Doble Salto en el aire.", 20, buttonBg, font
+                itemsContainer.transform, "Item_JetBoots", "1. Propulsores de Salto (Jet-Boots)",
+                "Incrementa la altura del salto y otorga Doble Salto en el aire.", ShopManager.PriceJetBoots, buttonBg, font
             );
             UnityEditor.Events.UnityEventTools.AddPersistentListener(btnBoots.onClick, shopManager.BuyJetBoots);
 
-            // 3. Guantes (15)
-            var (btnGloves, txtGloves) = CreateShopItemRow(
-                itemsContainer.transform, "Item_Guantes", "Guantes Antideslizantes",
-                "Reduce el derrape en superficies heladas otorgando frenado preciso.", 15, buttonBg, font
+            var (btnHook, txtHook) = CreateShopItemRow(
+                itemsContainer.transform, "Item_Gancho", "2. Mano con Gancho Cyborg",
+                "Permite anclarse y balancearse en puntos de gancho.", ShopManager.PriceGrapplingHook, buttonBg, font
             );
-            UnityEditor.Events.UnityEventTools.AddPersistentListener(btnGloves.onClick, shopManager.BuyAntiSlipGloves);
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(btnHook.onClick, shopManager.BuyGrapplingHook);
 
-            // 4. Hidrodash (25)
             var (btnDash, txtDash) = CreateShopItemRow(
-                itemsContainer.transform, "Item_Hidrodash", "Módulo de Dash Mejorado (Hidrodash)",
-                "Acorta el tiempo de cooldown a 0.5s y aumenta la distancia del dash.", 25, buttonBg, font
+                itemsContainer.transform, "Item_Hidrodash", "3. Módulo de Dash Mejorado (Hidrodash)",
+                "Reduce el cooldown a 0.4s y aumenta velocidad y alcance del dash.", ShopManager.PriceHydrodash, buttonBg, font
             );
             UnityEditor.Events.UnityEventTools.AddPersistentListener(btnDash.onClick, shopManager.BuyHydrodash);
+
+            var (btnGloves, txtGloves) = CreateShopItemRow(
+                itemsContainer.transform, "Item_Guantes", "4. Guantes Antideslizantes",
+                "Reduce el derrape en superficies heladas otorgando frenado preciso.", ShopManager.PriceAntiSlipGloves, buttonBg, font
+            );
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(btnGloves.onClick, shopManager.BuyAntiSlipGloves);
 
             // Boton Cerrar
             Button btnClose = CreateMenuButton(shopPanel.transform, "Btn_Cerrar_Tienda", "CERRAR TIENDA [ESC]", buttonBg, font, 300f, 55f, 22f);
@@ -1552,6 +1549,17 @@ namespace Peakingu.Editor
 
             merchantComp.SetupInEditor(promptObj, tmpPrompt);
             promptObj.SetActive(false);
+
+            // Guardar prefabs reutilizables (Canvas_Shop y Merchant autocontenido)
+            if (!System.IO.Directory.Exists("Assets/Prefabs")) System.IO.Directory.CreateDirectory("Assets/Prefabs");
+            PrefabUtility.SaveAsPrefabAsset(shopCanvasObj, "Assets/Prefabs/Canvas_Shop.prefab");
+
+            GameObject merchantPrefabTemp = Object.Instantiate(npcObj);
+            merchantPrefabTemp.name = "Merchant";
+            var embeddedCanvas = Object.Instantiate(shopCanvasObj, merchantPrefabTemp.transform);
+            embeddedCanvas.name = "Canvas_Shop";
+            PrefabUtility.SaveAsPrefabAsset(merchantPrefabTemp, "Assets/Prefabs/Merchant.prefab");
+            Object.DestroyImmediate(merchantPrefabTemp);
 
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();

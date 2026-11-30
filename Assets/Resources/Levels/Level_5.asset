@@ -15,9 +15,9 @@ MonoBehaviour:
   levelNumber: 5
   levelName: Cima Peakingu
   sceneName: Nivel5
-  description: "\xA1La cumbre final! Carrera contrarreloj para salvar el pescado antes de que se queme en el horno."
-  timeLimit: 120
-  timeSpeed: 1.6
+  description: "\xA1La cumbre final! Carrera contrarreloj con todas las mejoras para salvar el pescado antes de que se queme."
+  timeLimit: 95
+  timeSpeed: 1.05
   difficulty: 4
   coinReward: 50
   nextLevelData: {fileID: 0}

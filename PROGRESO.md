@@ -82,11 +82,13 @@
   - Cierre automático de seguridad si el jugador se aleja del rango.
 - **ShopManager (`Assets/Scripts/ShopManager.cs`)**:
   - Panel modal de tienda en Canvas con diseño temático de madera y nieve.
-  - Lista de mejoras con precios oficiales validados contra `GameManager`:
-    - Mano con Gancho: 30
-    - Jet-Boots: 20
-    - Guantes Antideslizantes: 15
-    - Hidrodash: 25
+  - Orden obligatorio de compra y precios oficiales validados contra `GameManager`:
+    1. Jet-Boots: 25
+    2. Mano con Gancho: 45
+    3. Hidrodash: 45
+    4. Guantes Antideslizantes: 25
+  - Los ítems bloqueados se muestran atenuados con `"Requiere: <ítem anterior>"` y el siguiente disponible se resalta.
+  - Prefab reutilizable `Assets/Prefabs/Merchant.prefab` (con `Canvas_Shop` integrado) listo para arrastrar a cualquier escena.
   - Validación de saldo: descuenta monedas a través de `GameManager.Instance.SpendCoins()`.
   - Desbloqueo inmediato en `PlayerStats`, desactivación permanente del botón de compra y cambio de etiqueta a `"COMPRADO"`.
   - Bloqueo total del movimiento del jugador (`player.SetMovementLocked(true)`) mientras la tienda permanece abierta y desbloqueo al cerrarla (`CloseShop()`).
@@ -183,6 +185,21 @@
 - **Tienda Sin Inventario:** Siguiendo las directrices del diseño, no existe una cuadrícula ni gestión de inventario. Comprar un objeto activa directamente el flag correspondiente en `PlayerStats` e impacta de inmediato en `PlayerController` o la mecánica de juego asociada.
 - **Aislamiento Seguro de Singletons (`PlayerStats` / `ShopManager`):** En componentes adicionales adjuntos a objetos principales como `GameManager`, la eliminación de duplicados en `Awake()` utiliza `Destroy(this)` en vez de `Destroy(gameObject)`. Esto evita que un componente secundario duplicado destruya por error el GameObject del `GameManager`, preservando intacto el contador de vidas, el temporizador del horno y la recolección de monedas.
 
-## 3. Pendiente
-- Diseño propio y diferenciación de plataformas/recorrido para Nivel2.unity y Nivel4.unity (actualmente copias de Nivel1.unity).
+## 3. Plan de Progresión y Balance de Niveles
+- **Tabla de Progresión y Monedas (`NIVELES_ALCANCES.md`):**
+  | Nivel | Escena | Compra obligatoria | Monedas principales (valor) | Monedas secretas (valor) | Notas |
+  | --- | --- | --- | --- | --- | --- |
+  | 1 | `Nivel1` | Ninguna (salto y dash base) | 40 | 10 | Laderas bajas |
+  | 2 | `Nivel2` | Jet-Boots (25) | 45 | 15 | Ruta helada (escalones altos) |
+  | 3 | `Cueva` | Mano con Gancho (45) | 45 | 20 | Cueva glaciar |
+  | 4 | `Nivel4` | Hidrodash (45) | 50 | 20 | Pico escarpado (sin viento; abismos amplios) |
+  | 5 | `Nivel5` | Todas (incl. Guantes 25) | 50 | 25 | Cima Peakingu |
+- **Nuevos Prefabs y Herramientas:**
+  - `Assets/Prefabs/Coin_Secret.prefab`: moneda secreta (`value = 5`, escala `0.9`, tinte dorado/violeta y destello `Light2D`).
+  - `Assets/Prefabs/Cartel.prefab` + `Assets/Scripts/SignPost.cs`: cartel informativo (`cartel.png`) con `TextMeshPro` pixel art editable en el Inspector.
+  - `Assets/Prefabs/Merchant.prefab`: mercader autocontenido con `Canvas_Shop` listo para arrastrar a cualquier escena.
+  - `Assets/Scripts/Editor/LevelValidator.cs`: menú `Peakingu > Validar niveles`.
+
+## 4. Pendiente
+- Diseño propio y diferenciación de plataformas/recorrido para Nivel1, Nivel2 y Nivel4 según `NIVELES_ALCANCES.md`.
 - Ajuste fino y pruebas de playtest completas de principio a fin (Menu -> Nivel1..Nivel5 -> Final).

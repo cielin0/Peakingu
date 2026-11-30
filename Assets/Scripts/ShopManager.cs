@@ -10,11 +10,11 @@ namespace Peakingu
     {
         public static ShopManager Instance { get; private set; }
 
-        [Header("Precios de Mejoras (Informe de Diseño)")]
-        public const int PriceGrapplingHook = 30;
-        public const int PriceJetBoots = 20;
-        public const int PriceAntiSlipGloves = 15;
-        public const int PriceHydrodash = 25;
+        [Header("Precios de Mejoras (Progresión)")]
+        public const int PriceJetBoots = 25;
+        public const int PriceGrapplingHook = 45;
+        public const int PriceHydrodash = 45;
+        public const int PriceAntiSlipGloves = 25;
 
         [Header("Contenedores de UI")]
         [Tooltip("Panel principal de la tienda en el Canvas.")]
@@ -75,6 +75,7 @@ namespace Peakingu
 
         private void OnDestroy()
         {
+            if (Instance == this) Instance = null;
             GameManager.OnCoinsChanged -= OnCoinsChangedCallback;
         }
 
@@ -168,16 +169,7 @@ namespace Peakingu
                 coinsBalanceText.text = $"Monedas: {currentCoins}";
             }
 
-            // Actualizar botón 1: Mano con Gancho (30)
-            UpdateUpgradeButton(
-                UpgradeType.GrapplingHook,
-                PriceGrapplingHook,
-                buyGrapplingHookButton,
-                grapplingHookStatusText,
-                currentCoins
-            );
-
-            // Actualizar botón 2: Jet-Boots (20)
+            // Orden obligatorio: Jet-Boots (25) → Gancho (45) → Hidrodash (45) → Guantes (25)
             UpdateUpgradeButton(
                 UpgradeType.JetBoots,
                 PriceJetBoots,
@@ -186,21 +178,27 @@ namespace Peakingu
                 currentCoins
             );
 
-            // Actualizar botón 3: Guantes Antideslizantes (15)
             UpdateUpgradeButton(
-                UpgradeType.AntiSlipGloves,
-                PriceAntiSlipGloves,
-                buyAntiSlipGlovesButton,
-                antiSlipGlovesStatusText,
+                UpgradeType.GrapplingHook,
+                PriceGrapplingHook,
+                buyGrapplingHookButton,
+                grapplingHookStatusText,
                 currentCoins
             );
 
-            // Actualizar botón 4: Hidrodash (25)
             UpdateUpgradeButton(
                 UpgradeType.Hydrodash,
                 PriceHydrodash,
                 buyHydrodashButton,
                 hydrodashStatusText,
+                currentCoins
+            );
+
+            UpdateUpgradeButton(
+                UpgradeType.AntiSlipGloves,
+                PriceAntiSlipGloves,
+                buyAntiSlipGlovesButton,
+                antiSlipGlovesStatusText,
                 currentCoins
             );
         }
@@ -215,27 +213,47 @@ namespace Peakingu
             if (button == null) return;
 
             bool isPurchased = PlayerStats.Instance != null && PlayerStats.Instance.HasUpgrade(type);
+            bool hasPrereq = PlayerStats.Instance == null || PlayerStats.Instance.HasPrerequisite(type);
+            var btnImage = button.GetComponent<Image>();
 
             if (isPurchased)
             {
-                // Si ya fue comprada, se deshabilita el botón y se marca como COMPRADO
                 button.interactable = false;
+                if (btnImage != null) btnImage.color = new Color(0.80f, 0.95f, 0.85f, 0.9f);
                 if (statusText != null)
                 {
                     statusText.text = "COMPRADO";
-                    statusText.color = new Color(0.4f, 0.9f, 0.4f); // Verde claro
+                    statusText.color = new Color(0.4f, 0.95f, 0.45f);
+                }
+            }
+            else if (!hasPrereq)
+            {
+                button.interactable = false;
+                if (btnImage != null) btnImage.color = new Color(0.50f, 0.56f, 0.65f, 0.65f);
+                if (statusText != null)
+                {
+                    var prereq = PlayerStats.GetPrerequisite(type);
+                    string prereqName = prereq.HasValue ? PlayerStats.GetUpgradeDisplayName(prereq.Value) : "";
+                    statusText.text = $"Requiere: {prereqName}";
+                    statusText.color = new Color(0.68f, 0.78f, 0.88f, 0.9f);
                 }
             }
             else
             {
-                // Si aún no se compra, verificar si alcanzan las monedas
+                // Siguiente mejora disponible: resaltada
                 bool canAfford = currentCoins >= cost;
                 button.interactable = canAfford;
+                if (btnImage != null)
+                {
+                    btnImage.color = canAfford
+                        ? new Color(0.78f, 0.97f, 1f, 1f)
+                        : new Color(0.92f, 0.96f, 1f, 0.95f);
+                }
 
                 if (statusText != null)
                 {
                     statusText.text = $"{cost} Monedas";
-                    statusText.color = canAfford ? Color.white : new Color(0.9f, 0.3f, 0.3f); // Rojo si no alcanza
+                    statusText.color = canAfford ? new Color(1f, 0.85f, 0.25f) : new Color(0.95f, 0.35f, 0.35f);
                 }
             }
         }
@@ -273,6 +291,14 @@ namespace Peakingu
             if (PlayerStats.Instance.HasUpgrade(type))
             {
                 Debug.LogWarning($"[ShopManager] La mejora {type} ya fue comprada anteriormente.");
+                return false;
+            }
+
+            // 1b. Validar orden obligatorio de compra
+            if (!PlayerStats.Instance.HasPrerequisite(type))
+            {
+                PlayAudio(purchaseFailedSfx);
+                Debug.LogWarning($"[ShopManager] No puedes comprar {type} antes de desbloquear su requisito previo.");
                 return false;
             }
 

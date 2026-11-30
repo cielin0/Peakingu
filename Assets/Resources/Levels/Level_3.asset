@@ -15,11 +15,12 @@ MonoBehaviour:
   levelNumber: 3
   levelName: Cueva Glaciar
   sceneName: Cueva
-  description: "Oscuridad subterr\xE1nea, hielo pulido y estalactitas que se desprenden al pasar."
-  timeLimit: 180
+  description: "Oscuridad subterr\xE1nea, hielo pulido y estalactitas. Requiere Mano con Gancho."
+  timeLimit: 270
   timeSpeed: 1.25
   difficulty: 2
   coinReward: 25
   nextLevelData: {fileID: 11400000, guid: a4ffbec75d4aed648b58f3949c17dc69, type: 2}
   nextSceneName: Nivel4
   isFinalLevel: 0
+  burnFishInsteadOfGameOver: 0

@@ -4,11 +4,11 @@ namespace Peakingu
 {
     public enum LevelDifficulty
     {
-        Facil,      // Nivel 1: Tutorial y laderas suaves
-        Normal,     // Nivel 2: Plataformas de hielo y saltos medidos
-        Dificil,    // Nivel 3: Cueva oscura con estalactitas que caen
-        Experto,    // Nivel 4: Viento cortante y secciones verticales con gancho
-        Extremo     // Nivel 5: Carrera contrarreloj contra el horno en la cumbre
+        Facil,      // Nivel 1: Laderas bajas (sin mejoras obligatorias)
+        Normal,     // Nivel 2: Ruta helada (Jet-Boots)
+        Dificil,    // Nivel 3: Cueva glaciar (Mano con Gancho)
+        Experto,    // Nivel 4: Pico escarpado (Hidrodash)
+        Extremo     // Nivel 5: Cima Peakingu (todas las mejoras)
     }
 
     /// <summary>

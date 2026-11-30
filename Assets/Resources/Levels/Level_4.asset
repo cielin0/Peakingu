@@ -15,11 +15,12 @@ MonoBehaviour:
   levelNumber: 4
   levelName: Pico Escarpado
   sceneName: Nivel4
-  description: Grietas profundas y ascenso vertical donde el Gancho Cyborg es clave para avanzar.
-  timeLimit: 150
+  description: Abismos amplios y cornisas heladas donde el Hidrodash es clave para cruzar.
+  timeLimit: 240
   timeSpeed: 1.4
   difficulty: 3
   coinReward: 35
   nextLevelData: {fileID: 11400000, guid: f2dc23bb3ab906f4da17ef8c94a0c089, type: 2}
   nextSceneName: Nivel5
   isFinalLevel: 0
+  burnFishInsteadOfGameOver: 0

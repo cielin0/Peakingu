@@ -15,11 +15,12 @@ MonoBehaviour:
   levelNumber: 1
   levelName: Laderas Bajas
   sceneName: Nivel1
-  description: "Aprende el movimiento b\xE1sico, salto y recolecci\xF3n de monedas en la ladera nevada."
-  timeLimit: 240
+  description: "Aprende el movimiento b\xE1sico, salto y dash base en la ladera nevada (sin compra obligatoria)."
+  timeLimit: 300
   timeSpeed: 1
   difficulty: 0
   coinReward: 15
   nextLevelData: {fileID: 11400000, guid: d7a5f9d3a55ee6949bff47f51c1dd582, type: 2}
   nextSceneName: Nivel2
   isFinalLevel: 0
+  burnFishInsteadOfGameOver: 0
