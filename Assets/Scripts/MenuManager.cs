@@ -115,6 +115,7 @@ namespace Peakingu
                 isStartingGame = true;
                 SaveSystem.SetPendingLoad(data);
                 string targetScene = !string.IsNullOrEmpty(data.currentLevel) ? data.currentLevel : nextSceneName;
+                if (targetScene == "Final") targetScene = "Nivel5";
                 Debug.Log($"[MenuManager] Cargando partida guardada en nivel '{targetScene}' (Monedas={data.currentCoins}, Vidas={data.currentLives})...");
                 StartCoroutine(FadeAndLoadRoutine(targetScene));
             }

@@ -262,6 +262,11 @@ namespace Peakingu
         #endregion
 
         #region Game Over
+        public void ShowGameOver()
+        {
+            HandleGameOver();
+        }
+
         private void HandleGameOver()
         {
             if (isGameOver) return;
@@ -282,7 +287,7 @@ namespace Peakingu
 
                 if (gameOverReasonText != null && GameManager.Instance != null)
                 {
-                    if (GameManager.Instance.CurrentTimeRemaining <= 0f)
+                    if (GameManager.Instance.FishBurnt || GameManager.Instance.CurrentTimeRemaining <= 0f || SceneManager.GetActiveScene().name == "Final")
                     {
                         gameOverReasonText.text = "¡EL TIEMPO SE HA AGOTADO!\nEl pescado en el horno se ha quemado.";
                     }
@@ -362,17 +367,28 @@ namespace Peakingu
             // CRUCIAL: Restaurar escala de tiempo ANTES de reiniciar el estado y recargar la escena
             Time.timeScale = 1f;
 
+            string currentSceneName = SceneManager.GetActiveScene().name;
+            bool restartFromFirstLevel = isGameOver || isVictory || currentSceneName == "Final";
+            bool preserveTimer = isGameOver && !isVictory && currentSceneName != "Final"
+                && GameManager.Instance != null
+                && GameManager.Instance.CurrentLives <= 0
+                && GameManager.Instance.CurrentTimeRemaining > 0f;
+
             isPaused = false;
             isGameOver = false;
             isVictory = false;
 
             if (GameManager.Instance != null)
             {
-                GameManager.Instance.ResetGame();
+                GameManager.Instance.ResetGame(preserveTimer);
             }
 
-            string currentSceneName = SceneManager.GetActiveScene().name;
-            string targetScene = currentSceneName == "Final" ? "Nivel1" : currentSceneName;
+            if (restartFromFirstLevel)
+            {
+                SaveSystem.DeleteSave();
+            }
+
+            string targetScene = restartFromFirstLevel ? "Nivel1" : currentSceneName;
             SceneManager.LoadScene(targetScene);
             Debug.Log($"[PauseManager] Partida reiniciada. Escena '{targetScene}' cargada con Time.timeScale = 1f.");
         }

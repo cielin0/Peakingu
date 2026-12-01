@@ -147,9 +147,10 @@ namespace Peakingu
                 yield break;
             }
 
-            // 6. Niveles 1 al 4: Guardar y pasar al siguiente nivel
-            Debug.Log($"[LevelGoal] Guardando partida y cargando siguiente nivel: '{nextScene}'...");
-            var savedData = SaveSystem.AutoSaveCurrentState(nextScene);
+            // 6. Niveles 1 al 5: Guardar último nivel jugable y pasar al siguiente nivel/escena
+            string levelToSave = nextScene == "Final" ? SceneManager.GetActiveScene().name : nextScene;
+            Debug.Log($"[LevelGoal] Guardando partida ('{levelToSave}') y cargando siguiente escena: '{nextScene}'...");
+            var savedData = SaveSystem.AutoSaveCurrentState(levelToSave);
             SaveSystem.SetPendingLoad(savedData);
 
             // Breve pausa para contemplar la llegada a la meta

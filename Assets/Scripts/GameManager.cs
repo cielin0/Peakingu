@@ -337,7 +337,7 @@ namespace Peakingu
             }
         }
 
-        private void TriggerGameOver()
+        public void TriggerGameOver()
         {
             timerIsRunning = false;
             Debug.Log("[GameManager] GAME OVER: Condición de derrota cumplida.");
@@ -348,7 +348,10 @@ namespace Peakingu
         {
             timerIsRunning = false;
             Debug.Log("[GameManager] ¡VICTORIA! Condición de victoria alcanzada.");
-            SaveSystem.AutoSaveCurrentState();
+            if (SceneManager.GetActiveScene().name != "Final")
+            {
+                SaveSystem.AutoSaveCurrentState();
+            }
             OnVictory?.Invoke();
         }
 
@@ -390,14 +393,31 @@ namespace Peakingu
             OnLivesChanged?.Invoke(currentLives);
         }
 
-        public void ResetGame()
+        public void ResetGame(bool preserveTimer = false)
         {
             Time.timeScale = 1f; // Garantizar escala normal de tiempo
             hasCheckpoint = false;
             FishBurnt = false;
             ResetLives();
             ResetCoins();
-            ResetTimer();
+            if (PlayerStats.Instance != null)
+            {
+                PlayerStats.Instance.ResetStats();
+            }
+            if (preserveTimer && currentTimeRemaining > 0f)
+            {
+                if (initialTimeInSeconds <= currentTimeRemaining)
+                {
+                    initialTimeInSeconds = currentTimeRemaining + 0.01f;
+                }
+            }
+            else
+            {
+                initialTimeInSeconds = 0f;
+                currentTimeRemaining = 0f;
+            }
+            timerIsRunning = true;
+            OnTimerTick?.Invoke(currentTimeRemaining);
             RespawnPlayer();
         }
         #endregion

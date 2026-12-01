@@ -218,7 +218,7 @@ namespace Peakingu
 
             yield return new WaitForSeconds(displayDuration);
 
-            // 4. Cierre común: borrar guardado (opcional) y mostrar panel de victoria
+            // 4. Cierre común: borrar guardado (opcional) y mostrar Derrota si el pescado se quemó o Victoria si está a salvo
             IsSequenceRunning = false;
 
             if (deleteSaveOnComplete)
@@ -226,13 +226,27 @@ namespace Peakingu
                 SaveSystem.DeleteSave();
             }
 
-            if (GameManager.Instance != null)
+            if (isBurnt)
             {
-                GameManager.Instance.TriggerVictory();
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.TriggerGameOver();
+                }
+                else if (PauseManager.Instance != null)
+                {
+                    PauseManager.Instance.ShowGameOver();
+                }
             }
-            else if (PauseManager.Instance != null)
+            else
             {
-                PauseManager.Instance.ShowVictory();
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.TriggerVictory();
+                }
+                else if (PauseManager.Instance != null)
+                {
+                    PauseManager.Instance.ShowVictory();
+                }
             }
         }
 
