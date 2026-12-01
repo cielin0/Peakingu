@@ -442,7 +442,7 @@ namespace Peakingu.EditorTools
                 var c1 = (GameObject)PrefabUtility.InstantiatePrefab(cartelPrefab);
                 c1.name = "Cartel_Gancho";
                 c1.transform.position = new Vector3(-1.5f, -2.0f, 0f);
-                c1.GetComponent<SignPost>()?.ConfigureInEditor(c1.GetComponentInChildren<TMPro.TextMeshProUGUI>(true), "R = Gancho\n(aro más cercano)");
+                c1.GetComponent<SignPost>()?.ConfigureInEditor(c1.GetComponentInChildren<TMPro.TextMeshProUGUI>(true), "K = Gancho\n(aro más cercano)");
             }
 
             // Variantes visuales carambano_01..04 en el techo

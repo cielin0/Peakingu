@@ -130,17 +130,17 @@ namespace Peakingu
             var keyboard = Keyboard.current;
             if (keyboard == null) return;
 
-            bool grapplePressed = keyboard.rKey.wasPressedThisFrame;
+            bool grapplePressed = keyboard.kKey.wasPressedThisFrame;
             bool jumpPressed = keyboard.spaceKey.wasPressedThisFrame;
 
-            // R sin gancho → intentar lanzar
+            // K sin gancho → intentar lanzar
             if (grapplePressed && !isGrappling)
             {
                 TryGrapple();
                 return;
             }
 
-            // R con gancho → soltar sin impulso de salto
+            // K con gancho → soltar sin impulso de salto
             if (grapplePressed && isGrappling)
             {
                 ReleaseGrapple(addBoost: false);

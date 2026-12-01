@@ -361,7 +361,7 @@ namespace Peakingu.EditorTools
                 var sign = cartel.GetComponent<SignPost>();
                 if (sign != null)
                 {
-                    sign.ConfigureInEditor(cartel.GetComponentInChildren<TMPro.TextMeshProUGUI>(true), "F = Dash");
+                    sign.ConfigureInEditor(cartel.GetComponentInChildren<TMPro.TextMeshProUGUI>(true), "L = Dash");
                 }
             }
         }

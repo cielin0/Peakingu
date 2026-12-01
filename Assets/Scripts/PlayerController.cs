@@ -297,7 +297,7 @@ namespace Peakingu
                 }
             }
 
-            // Lectura de Dash (Tecla F o botón gamepad)
+            // Lectura de Dash (Tecla L o botón gamepad)
             bool dashPressedThisFrame = false;
             if (dashAction != null)
             {
@@ -308,7 +308,7 @@ namespace Peakingu
                 var keyboard = Keyboard.current;
                 if (keyboard != null)
                 {
-                    dashPressedThisFrame = keyboard.fKey.wasPressedThisFrame;
+                    dashPressedThisFrame = keyboard.lKey.wasPressedThisFrame;
                 }
 
                 var gamepad = Gamepad.current;

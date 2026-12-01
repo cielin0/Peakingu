@@ -12145,13 +12145,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3538805780398223952, guid: 323fb447c96c165478d9349d3b940958, type: 3}
       propertyPath: signText
-      value: 'F dos veces
+      value: 'L dos veces
 
         seguidas en el aire'
       objectReference: {fileID: 0}
     - target: {fileID: 8450801902285531768, guid: 323fb447c96c165478d9349d3b940958, type: 3}
       propertyPath: m_text
-      value: 'F dos veces
+      value: 'L dos veces
 
         seguidas en el aire'
       objectReference: {fileID: 0}

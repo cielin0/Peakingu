@@ -478,7 +478,7 @@ namespace Peakingu.EditorTools
             var c1 = (GameObject)PrefabUtility.InstantiatePrefab(cartelPrefab);
             c1.name = "Cartel_Hidrodash";
             c1.transform.position = new Vector3(-1.5f, -2.0f, 0f);
-            c1.GetComponent<SignPost>()?.ConfigureInEditor(c1.GetComponentInChildren<TMPro.TextMeshProUGUI>(true), "F dos veces\nseguidas en el aire");
+            c1.GetComponent<SignPost>()?.ConfigureInEditor(c1.GetComponentInChildren<TMPro.TextMeshProUGUI>(true), "L dos veces\nseguidas en el aire");
         }
 
         private static void SetupGoal()
