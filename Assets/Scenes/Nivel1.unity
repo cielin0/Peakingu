@@ -407,11 +407,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1522394761920171133, guid: 420542008867b214a8f427dcf2ffe811, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 48
+      value: 48.6
       objectReference: {fileID: 0}
     - target: {fileID: 1522394761920171133, guid: 420542008867b214a8f427dcf2ffe811, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.2
+      value: -0.17
       objectReference: {fileID: 0}
     - target: {fileID: 1522394761920171133, guid: 420542008867b214a8f427dcf2ffe811, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1856,7 +1856,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.111116, y: -1, z: -10}
+  m_LocalPosition: {x: -7.4807296, y: -1, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1904,11 +1904,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 823168890060564519, guid: 1b45995bfa32f9447953b6a46d7e87d9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 30
+      value: 29.86
       objectReference: {fileID: 0}
     - target: {fileID: 823168890060564519, guid: 1b45995bfa32f9447953b6a46d7e87d9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.8
+      value: 1.04
       objectReference: {fileID: 0}
     - target: {fileID: 823168890060564519, guid: 1b45995bfa32f9447953b6a46d7e87d9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1966,11 +1966,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 823168890060564519, guid: 1b45995bfa32f9447953b6a46d7e87d9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 34
+      value: 47.23
       objectReference: {fileID: 0}
     - target: {fileID: 823168890060564519, guid: 1b45995bfa32f9447953b6a46d7e87d9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.2
+      value: -0.17
       objectReference: {fileID: 0}
     - target: {fileID: 823168890060564519, guid: 1b45995bfa32f9447953b6a46d7e87d9, type: 3}
       propertyPath: m_LocalPosition.z
